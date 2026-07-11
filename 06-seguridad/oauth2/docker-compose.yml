@@ -1,0 +1,14 @@
+# Demo self-contained de OAuth2 (flujo client_credentials).
+#   docker compose up --build
+#   TOKEN=$(curl -s -X POST localhost:8080/oauth/token -H 'Content-Type: application/json' \
+#     -d '{"client_id":"demo-client","client_secret":"demo-secret","grant_type":"client_credentials"}' \
+#     | grep -o '"access_token":"[^"]*"' | cut -d'"' -f4)
+#   curl localhost:8080/api/resource -H "Authorization: Bearer $TOKEN"
+services:
+  oauth2-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: oauth2-demo
+    ports:
+      - "8080:8080"

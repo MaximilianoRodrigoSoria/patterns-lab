@@ -1,0 +1,12 @@
+# Levanta la demo de Rate Limiter (3 req/seg).
+#   docker compose up --build
+#   for i in $(seq 1 6); do curl -s localhost:8080/quote; echo; done
+#   # las primeras 3 dan cotización; las siguientes, RATE_LIMITED
+services:
+  rate-limiter-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: rate-limiter-demo
+    ports:
+      - "8080:8080"

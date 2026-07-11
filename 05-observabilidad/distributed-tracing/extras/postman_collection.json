@@ -1,0 +1,10 @@
+{
+  "info": {
+    "name": "Distributed Tracing (conceptual) demo",
+    "description": "ServiceA -> ServiceB propagando el traceId. Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256 - https://www.linkedin.com/in/soriamaximilianorodrigo/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    { "name": "trace (A -> B, mismo traceId)", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/trace", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["trace"] } } }
+  ]
+}

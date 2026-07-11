@@ -1,0 +1,12 @@
+# Levanta la demo (conceptual) de gRPC. El .proto es el contrato; el stub está simulado.
+#   docker compose up --build
+#   curl localhost:8080/grpc/order/ORD-1       # unary (GetOrder)
+#   curl "localhost:8080/grpc/orders?customer=Maxi"   # server streaming (ListOrders)
+services:
+  grpc-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: grpc-demo
+    ports:
+      - "8080:8080"

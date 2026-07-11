@@ -1,0 +1,16 @@
+%% Flujo del aspecto de seguridad (@RequiresRole, advice @Before)
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+flowchart TD
+    A["Cliente<br/>header X-Role: ADMIN | USER"] --> B["RoleContextFilter<br/>publica el rol en CurrentRole (ThreadLocal)"]
+    B --> C["Proxy Spring AOP<br/>del controller/service"]
+    C --> D{"Join point:<br/>metodo con @RequiresRole?"}
+    D -- No --> M["Ejecuta el metodo real<br/>(endpoint publico)"]
+    D -- Si --> E["@Before RequiresRoleAspect.checkRole()"]
+    E --> F{"CurrentRole == rol exigido?"}
+    F -- Si --> M
+    F -- No --> G["throw AccessDeniedException<br/>HTTP 403 - el metodo NO se ejecuta"]
+    M --> H["200 OK"]
+
+    classDef c fill:#0F2A3F,stroke:#14B8A6,color:#fff;
+    class A,B,C,D,E,F,G,H,M c;

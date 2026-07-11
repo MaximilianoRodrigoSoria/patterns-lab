@@ -1,0 +1,15 @@
+%% Metaprogramación: reflection lee anotaciones @Describe en runtime y arma schema / invoca por nombre
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+flowchart LR
+    REQ[GET /introspect class=Product] --> INTRO[Introspector - reflection]
+    CLS[Product.class - anotada @Describe] --> INTRO
+    INTRO -->|getDeclaredFields| F[campos + metadata]
+    INTRO -->|getDeclaredMethods| M[métodos anotados]
+    INTRO -->|getAnnotation Describe| A[descripciones]
+    F --> SCHEMA[ClassSchema dinámico]
+    M --> SCHEMA
+    A --> SCHEMA
+    INV[GET /invoke method=priceWithTax] -->|getMethod + invoke| CALL[dynamic dispatch]
+    classDef c fill:#0F2A3F,stroke:#14B8A6,color:#fff;
+    class REQ,INTRO,SCHEMA c;

@@ -1,0 +1,73 @@
+{
+  "info": {
+    "name": "OAuth2 demo (client_credentials)",
+    "description": "Flujo client_credentials: POST /oauth/token emite un JWT HS256 firmado a mano (sin librerías de JWT); GET /api/resource lo valida vía Authorization: Bearer. Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256 - https://www.linkedin.com/in/soriamaximilianorodrigo/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Obtener access_token (client_credentials)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"client_id\": \"demo-client\",\n  \"client_secret\": \"demo-secret\",\n  \"grant_type\": \"client_credentials\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/oauth/token",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["oauth", "token"]
+        }
+      }
+    },
+    {
+      "name": "Token con credenciales inválidas (401)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"client_id\": \"demo-client\",\n  \"client_secret\": \"secreto-incorrecto\",\n  \"grant_type\": \"client_credentials\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/oauth/token",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["oauth", "token"]
+        }
+      }
+    },
+    {
+      "name": "Acceder al recurso protegido",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+        "url": {
+          "raw": "http://localhost:8080/api/resource",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "resource"]
+        }
+      }
+    },
+    {
+      "name": "Recurso protegido sin token (401)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/resource",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "resource"]
+        }
+      }
+    }
+  ]
+}

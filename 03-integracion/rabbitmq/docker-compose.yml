@@ -1,0 +1,14 @@
+# Levanta la demo de RabbitMQ (broker en memoria; exchange/binding/routing key/queue).
+#   docker compose up --build
+#   curl -X POST "localhost:8080/publish?routingKey=order.created&msg=ORD-1"  # va a billing + notifications
+#   curl -X POST "localhost:8080/publish?routingKey=order.cancelled&msg=ORD-1" # solo notifications
+#   curl localhost:8080/queues                 # ver el contenido de cada cola
+#   curl -X POST localhost:8080/consume/billing # saca (dequeue) un mensaje
+services:
+  rabbitmq-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: rabbitmq-demo
+    ports:
+      - "8080:8080"

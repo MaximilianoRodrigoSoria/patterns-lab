@@ -1,0 +1,32 @@
+{
+  "info": {
+    "name": "Hexagonal (Ports & Adapters) demo",
+    "description": "Tareas con dominio aislado del framework. Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256 - https://www.linkedin.com/in/soriamaximilianorodrigo/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Crear tarea",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"Estudiar hexagonal\"\n}" },
+        "url": { "raw": "http://localhost:8080/api/v1/tasks", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api","v1","tasks"] }
+      }
+    },
+    {
+      "name": "Completar tarea",
+      "request": {
+        "method": "POST", "header": [],
+        "url": { "raw": "http://localhost:8080/api/v1/tasks/{{id}}/done", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api","v1","tasks","{{id}}","done"] }
+      }
+    },
+    {
+      "name": "Listar tareas",
+      "request": {
+        "method": "GET", "header": [],
+        "url": { "raw": "http://localhost:8080/api/v1/tasks", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api","v1","tasks"] }
+      }
+    }
+  ]
+}

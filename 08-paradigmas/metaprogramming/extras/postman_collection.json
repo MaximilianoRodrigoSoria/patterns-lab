@@ -1,0 +1,11 @@
+{
+  "info": {
+    "name": "Metaprogramming (reflection + annotations) demo",
+    "description": "Schema por reflexión e invocación por nombre. Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256 - https://www.linkedin.com/in/soriamaximilianorodrigo/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    { "name": "Introspect (schema por reflexión)", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/introspect?class=Product", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["introspect"], "query": [{ "key": "class", "value": "Product" }] } } },
+    { "name": "Invoke (método por nombre)", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/invoke?method=priceWithTax", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["invoke"], "query": [{ "key": "method", "value": "priceWithTax" }] } } }
+  ]
+}

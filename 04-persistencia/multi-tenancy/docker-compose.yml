@@ -1,0 +1,18 @@
+# Levanta la API demo de Multi-tenancy por columna discriminadora (tenant_id, H2 embebido).
+#   docker compose up --build
+# 1) listar clientes del tenant "acme":
+#   curl localhost:8080/customers -H 'X-Tenant-ID: acme'
+# 2) mismo endpoint, tenant "globex" -> otros datos (aislamiento):
+#   curl localhost:8080/customers -H 'X-Tenant-ID: globex'
+# 3) crear un cliente en "acme":
+#   curl -X POST localhost:8080/customers -H 'Content-Type: application/json' -H 'X-Tenant-ID: acme' -d '{"name":"Nuevo","email":"nuevo@acme.com"}'
+# 4) sin header X-Tenant-ID -> 400:
+#   curl -i localhost:8080/customers
+services:
+  multi-tenancy-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: multi-tenancy-demo
+    ports:
+      - "8080:8080"

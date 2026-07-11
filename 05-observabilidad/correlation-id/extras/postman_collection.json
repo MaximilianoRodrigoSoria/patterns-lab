@@ -1,0 +1,53 @@
+{
+  "info": {
+    "name": "correlation-id demo",
+    "description": "Propagación de X-Correlation-Id con MDC. Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256 - https://www.linkedin.com/in/soriamaximilianorodrigo/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Crear pedido (id autogenerado)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/orders",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "orders"]
+        }
+      }
+    },
+    {
+      "name": "Crear pedido (id provisto por el cliente)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "X-Correlation-Id", "value": "mi-trace-123" }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/orders",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "orders"]
+        }
+      }
+    },
+    {
+      "name": "Inventario (downstream directo)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/internal/inventory",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["internal", "inventory"]
+        }
+      }
+    }
+  ]
+}

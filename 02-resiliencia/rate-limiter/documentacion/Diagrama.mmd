@@ -1,0 +1,10 @@
+%% Rate Limiter: cupo por ventana de tiempo
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+flowchart LR
+    R1[req 1 OK] --> R2[req 2 OK] --> R3[req 3 OK] --> R4[req 4 RATE_LIMITED] --> R5[req 5 RATE_LIMITED]
+    R5 -.se renueva la ventana 1s.-> R6[req 6 OK]
+    classDef ok fill:#E6F5F1,stroke:#0D9488,color:#0F2A3F;
+    classDef no fill:#FDE7EC,stroke:#E11D48,color:#7F1D1D;
+    class R1,R2,R3,R6 ok;
+    class R4,R5 no;

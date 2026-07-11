@@ -1,0 +1,27 @@
+%% Arquitectura Hexagonal: dependencias apuntando hacia el nucleo
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+flowchart LR
+    subgraph IN[Adaptadores de entrada]
+        C[TaskController REST]
+    end
+    subgraph CORE[Nucleo - sin framework]
+        PIN[[Puerto in: ManageTasksUseCase]]
+        S[TaskService]
+        D[Dominio: Task]
+        POUT[[Puerto out: TaskRepository]]
+    end
+    subgraph OUT[Adaptadores de salida]
+        R[InMemoryTaskRepository]
+    end
+
+    C -->|usa| PIN
+    PIN -.implementado por.- S
+    S --> D
+    S -->|usa| POUT
+    R -.implementa.- POUT
+
+    classDef core fill:#0F2A3F,stroke:#14B8A6,color:#fff;
+    classDef adap fill:#E6F5F1,stroke:#0D9488,color:#0F2A3F;
+    class PIN,S,D,POUT core;
+    class C,R adap;

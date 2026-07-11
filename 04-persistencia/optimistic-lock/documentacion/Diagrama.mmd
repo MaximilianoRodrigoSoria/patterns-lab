@@ -1,0 +1,12 @@
+%% Bloqueo optimista con JPA @Version: el UPDATE lleva WHERE version = ? y evita el lost update
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+flowchart TB
+    R1[Cliente A lee cuenta v0] --> W1[A modifica saldo]
+    R2[Cliente B lee cuenta v0] --> W2[B modifica saldo]
+    W1 -->|UPDATE ... WHERE version=0| DB[(accounts)]
+    DB -->|1 fila -> version pasa a 1| OKA[A commitea OK]
+    W2 -->|UPDATE ... WHERE version=0| DB
+    DB -->|0 filas: version ya es 1| CONF[ObjectOptimisticLockingFailureException -> 409]
+    classDef c fill:#0F2A3F,stroke:#14B8A6,color:#fff;
+    class DB,CONF c;

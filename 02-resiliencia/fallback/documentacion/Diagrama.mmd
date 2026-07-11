@@ -1,0 +1,13 @@
+%% Fallback: cadena de degradacion personalized -> cache -> static
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+flowchart TD
+    A[recommend user] --> B{primaria OK?}
+    B -->|si| P[source: personalized + cachea]
+    B -->|falla| C{hay cache?}
+    C -->|si| CA[source: cache]
+    C -->|no| S[source: static]
+    classDef ok fill:#E6F5F1,stroke:#0D9488,color:#0F2A3F;
+    classDef mid fill:#FFF7ED,stroke:#F59E0B,color:#7C4A03;
+    class P ok;
+    class CA,S mid;

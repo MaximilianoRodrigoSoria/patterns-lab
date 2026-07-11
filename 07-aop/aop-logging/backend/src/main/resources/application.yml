@@ -1,0 +1,28 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: aop-logging-demo
+
+# ---------------------------------------------------------------------------
+# commonLogging: configuracion del aspecto transversal (patron AOP).
+# Cambiar cualquiera de estos valores NO requiere tocar el codigo de negocio.
+# ---------------------------------------------------------------------------
+aop:
+  logging:
+    enabled: true         # si es false, el aspecto ni se registra (ConditionalOnProperty)
+    log-request: true     # loguea el evento REQUEST (nombre de metodo + argumentos)
+    log-response: true    # loguea el evento RESPONSE (valor retornado)
+    log-exception: true   # loguea el evento EXCEPTION (clase, mensaje y stacktrace)
+    max-lines: 40         # tope de lineas de stacktrace por evento EXCEPTION
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    com.ar.laboratory.aoplogging: INFO

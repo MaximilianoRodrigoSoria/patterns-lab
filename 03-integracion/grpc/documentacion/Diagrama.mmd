@@ -1,0 +1,15 @@
+%% gRPC: del .proto a los stubs; unary y server-streaming sobre HTTP/2
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+flowchart LR
+    PROTO[order.proto - contrato] -->|protoc + grpc-java| STUBS[stubs cliente y servidor]
+    subgraph Runtime HTTP/2
+      CLI[Cliente] -->|GetOrder req| SRV[Servidor]
+      SRV -->|Order resp - unary| CLI
+      CLI -->|ListOrders req| SRV
+      SRV -->|stream de Order - server streaming| CLI
+    end
+    STUBS --- CLI
+    STUBS --- SRV
+    classDef c fill:#0F2A3F,stroke:#14B8A6,color:#fff;
+    class PROTO,STUBS c;

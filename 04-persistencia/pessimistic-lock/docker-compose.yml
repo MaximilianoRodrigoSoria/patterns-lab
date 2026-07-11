@@ -1,0 +1,16 @@
+# Levanta la API demo de Bloqueo Pesimista (JPA @Lock PESSIMISTIC_WRITE, H2 embebido).
+#   docker compose up --build
+# 1) ver las butacas:
+#   curl localhost:8080/seats
+# 2) reservar una butaca (SELECT ... FOR UPDATE bloquea la fila mientras reserva):
+#   curl -X POST localhost:8080/seats/A1/reserve -H 'Content-Type: application/json' -d '{"customer":"Maxi"}'
+# 3) intentar reservarla de nuevo -> 409 Conflict:
+#   curl -i -X POST localhost:8080/seats/A1/reserve -H 'Content-Type: application/json' -d '{"customer":"Ana"}'
+services:
+  pessimistic-lock-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: pessimistic-lock-demo
+    ports:
+      - "8080:8080"

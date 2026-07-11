@@ -1,0 +1,15 @@
+%% Concurrencia: N tareas en paralelo con CompletableFuture y virtual threads vs secuencial
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+flowchart LR
+    REQ[GET /parallel tasks=N] --> SPLIT[lanza N tareas]
+    SPLIT --> VT[Executors.newVirtualThreadPerTaskExecutor]
+    VT --> T1[tarea 1 - I/O]
+    VT --> T2[tarea 2 - I/O]
+    VT --> T3[tarea N - I/O]
+    T1 --> JOIN[allOf .join - combina]
+    T2 --> JOIN
+    T3 --> JOIN
+    JOIN --> RES[tiempos: secuencial vs paralelo]
+    classDef c fill:#0F2A3F,stroke:#14B8A6,color:#fff;
+    class REQ,VT,JOIN c;

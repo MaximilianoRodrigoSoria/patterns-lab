@@ -1,0 +1,12 @@
+# Levanta la demo de Clean Architecture.
+#   docker compose up --build
+#   curl -X POST localhost:8080/api/v1/products -H 'Content-Type: application/json' -d '{"name":"Teclado","priceCents":1599900}'
+#   curl localhost:8080/api/v1/products
+services:
+  clean-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: clean-demo
+    ports:
+      - "8080:8080"

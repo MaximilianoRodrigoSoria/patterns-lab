@@ -1,0 +1,12 @@
+# Levanta la demo de OpenTelemetry (Tracer en memoria, sin collector externo).
+#   docker compose up --build
+#   curl localhost:8080/work            # crea span padre + hijo y devuelve la traza
+#   curl localhost:8080/traces          # todos los spans registrados
+services:
+  opentelemetry-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: opentelemetry-demo
+    ports:
+      - "8080:8080"

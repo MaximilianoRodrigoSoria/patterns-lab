@@ -1,0 +1,11 @@
+%% OpenTelemetry: una operación descompuesta en spans que forman el árbol de una traza
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+flowchart TD
+    REQ[GET /work] --> ROOT[span handle-work - traceId=T spanId=A parent=none]
+    ROOT --> CHILD[span db-query - traceId=T spanId=B parent=A]
+    ROOT --> STORE[(InMemoryTracer - spans registrados)]
+    CHILD --> STORE
+    STORE --> OUT[Traza armada: traceId + arbol de spans]
+    classDef c fill:#0F2A3F,stroke:#14B8A6,color:#fff;
+    class ROOT,CHILD,STORE c;

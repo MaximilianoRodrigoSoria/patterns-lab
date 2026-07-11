@@ -1,0 +1,10 @@
+{
+  "info": {
+    "name": "Rate Limiter demo",
+    "description": "Resilience4j @RateLimiter (3 req/seg). Llamá /quote rápido varias veces. Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256 - https://www.linkedin.com/in/soriamaximilianorodrigo/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    { "name": "Quote (repetir rápido)", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/quote", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["quote"] } } }
+  ]
+}

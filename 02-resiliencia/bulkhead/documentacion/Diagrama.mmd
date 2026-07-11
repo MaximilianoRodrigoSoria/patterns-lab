@@ -1,0 +1,14 @@
+%% Bulkhead: cupo de concurrencia; al llenarse, rechaza
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+flowchart LR
+    A[call A - en curso] --> P{compartimento max=2}
+    B[call B - en curso] --> P
+    C[call C] --> P
+    D[call D] --> P
+    P -->|hay cupo| OK[procesa]
+    P -->|lleno| FULL[BULKHEAD_FULL]
+    classDef ok fill:#E6F5F1,stroke:#0D9488,color:#0F2A3F;
+    classDef no fill:#FDE7EC,stroke:#E11D48,color:#7F1D1D;
+    class OK ok;
+    class FULL no;

@@ -1,0 +1,13 @@
+%% Keycloak como Identity Provider: login, JWT firmado, validacion en el Resource Server
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+flowchart LR
+    U[Usuario] -->|1 login realm patterns-lab| KC[Keycloak IdP]
+    KC -->|2 emite JWT firmado con clave del realm| U
+    U -->|3 llama backend con Authorization Bearer JWT| RS[Spring Resource Server]
+    RS -->|4 descarga JWKS del issuer-uri si no esta cacheado| KC
+    RS -->|5 valida firma issuer expiracion y realm_access roles| RS
+    RS -->|6a rol USER OK 200| U
+    RS -->|6b sin rol o token invalido 403| U
+    classDef c fill:#0F2A3F,stroke:#14B8A6,color:#fff;
+    class KC,RS c;

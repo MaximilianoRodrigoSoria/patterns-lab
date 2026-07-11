@@ -1,0 +1,12 @@
+{
+  "info": {
+    "name": "Webhooks demo",
+    "description": "Emisor + receptor con firma HMAC-SHA256. Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256 - https://www.linkedin.com/in/soriamaximilianorodrigo/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    { "name": "Emitir webhook (firma+entrega)", "request": { "method": "POST", "header": [], "url": { "raw": "http://localhost:8080/emit?event=order.paid", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["emit"], "query": [{ "key": "event", "value": "order.paid" }] } } },
+    { "name": "Ver recibidos", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/received", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["received"] } } },
+    { "name": "Receptor con firma inválida (401)", "request": { "method": "POST", "header": [{ "key": "X-Signature", "value": "sha256=falsa" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"event\":\"x\"}" }, "url": { "raw": "http://localhost:8080/receiver", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["receiver"] } } }
+  ]
+}

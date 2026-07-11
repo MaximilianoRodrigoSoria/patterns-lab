@@ -1,0 +1,25 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: aop-metrics-demo
+
+# ---------------------------------------------------------------------------
+# aop.metrics: aspecto de metricas/timing (patron AOP).
+# El aspecto @Around mide la duracion y cuenta las invocaciones de cada metodo
+# anotado con @Timed. Las metricas agregadas se exponen en GET /metrics-aop.
+# ---------------------------------------------------------------------------
+aop:
+  metrics:
+    enabled: true    # si es false, el aspecto ni se registra (ConditionalOnProperty)
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    com.ar.laboratory.aopmetrics: INFO

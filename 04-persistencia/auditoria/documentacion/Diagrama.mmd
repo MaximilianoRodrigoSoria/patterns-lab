@@ -1,0 +1,14 @@
+%% JPA Auditing: el AuditorAware toma el usuario del header y el listener llena los 4 campos
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+flowchart TB
+    REQ[Request con header X-User: ana] --> FIL[UserContextFilter]
+    FIL -->|set en ThreadLocal| CTX[UserContext]
+    SVC[DocumentService.save] --> LST[AuditingEntityListener]
+    LST -->|@CreatedDate / @LastModifiedDate| TIME[fecha automatica]
+    LST -->|@CreatedBy / @LastModifiedBy| AW[AuditorAware]
+    AW -->|lee| CTX
+    TIME --> DOC[(documents: quien y cuando)]
+    AW --> DOC
+    classDef c fill:#0F2A3F,stroke:#14B8A6,color:#fff;
+    class DOC,LST c;

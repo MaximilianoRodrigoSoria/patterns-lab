@@ -1,0 +1,13 @@
+# Levanta la demo del paradigma REACTIVO (Spring WebFlux + Project Reactor).
+#   docker compose up --build
+#   curl "localhost:8080/numbers?count=10"            # Flux (JSON, al completar)
+#   curl -N "localhost:8080/numbers-stream?count=10"  # SSE: se ven llegar en el tiempo
+#   curl "localhost:8080/compute?a=3&b=4"             # Mono compuesto (zip async)
+services:
+  reactive-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: reactive-demo
+    ports:
+      - "8080:8080"

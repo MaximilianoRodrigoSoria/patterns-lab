@@ -1,0 +1,13 @@
+{
+  "info": {
+    "name": "REST vs GraphQL demo",
+    "description": "Mismo dominio, dos estilos. Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256 - https://www.linkedin.com/in/soriamaximilianorodrigo/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    { "name": "REST · list (forma fija)", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/rest/products", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["rest","products"] } } },
+    { "name": "REST · byId", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/rest/products/P1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["rest","products","P1"] } } },
+    { "name": "GraphQL-style · id,name", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/graphql-lite?fields=id,name", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["graphql-lite"], "query": [{ "key": "fields", "value": "id,name" }] } } },
+    { "name": "GraphQL-style · id,name,price,reviews.rating", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/graphql-lite?fields=id,name,price,reviews.rating", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["graphql-lite"], "query": [{ "key": "fields", "value": "id,name,price,reviews.rating" }] } } }
+  ]
+}

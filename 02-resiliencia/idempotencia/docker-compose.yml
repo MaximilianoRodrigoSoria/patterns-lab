@@ -1,0 +1,13 @@
+# Levanta la demo de Idempotencia (Idempotency-Key).
+#   docker compose up --build
+#   curl -X POST "localhost:8080/pay?amount=1500" -H "Idempotency-Key: abc-123"   # replayed:false
+#   curl -X POST "localhost:8080/pay?amount=1500" -H "Idempotency-Key: abc-123"   # mismo paymentId, replayed:true
+#   curl -X POST "localhost:8080/pay?amount=1500" -H "Idempotency-Key: otra-999"  # nuevo paymentId
+services:
+  idempotencia-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: idempotencia-demo
+    ports:
+      - "8080:8080"

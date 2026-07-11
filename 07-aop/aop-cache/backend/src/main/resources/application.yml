@@ -1,0 +1,26 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: aop-cache-demo
+
+# ---------------------------------------------------------------------------
+# aop.cache: aspecto de cache de metodos (patron AOP).
+# El aspecto @Around cachea el resultado de los metodos anotados con @Cacheable
+# usando los argumentos como clave. La segunda llamada con los mismos args NO
+# ejecuta el metodo (cache hit) y evita el trabajo costoso (sleep simulado).
+# ---------------------------------------------------------------------------
+aop:
+  cache:
+    enabled: true    # si es false, el aspecto ni se registra (ConditionalOnProperty)
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    com.ar.laboratory.aopcache: INFO

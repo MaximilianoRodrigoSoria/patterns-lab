@@ -1,0 +1,29 @@
+%% Event Sourcing: comando -> validar por replay -> append; estado por replay; time-travel
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+sequenceDiagram
+    autonumber
+    participant Cliente
+    participant Svc as AccountService
+    participant ES as EventStore (append-only)
+
+    Note over Cliente,ES: COMANDO (depositar)
+    Cliente->>Svc: POST /accounts/{id}/deposit
+    Svc->>ES: load(id)
+    ES-->>Svc: eventos [AccountOpened, ...]
+    Note over Svc: Account.rebuild(eventos) → estado actual<br/>valida la regla de negocio
+    Svc->>ES: append(MoneyDeposited)   %% nunca update/delete
+    Svc-->>Cliente: 202 Accepted
+
+    Note over Cliente,ES: CONSULTA de estado (replay)
+    Cliente->>Svc: GET /accounts/{id}
+    Svc->>ES: load(id)
+    ES-->>Svc: todos los eventos
+    Note over Svc: fold de eventos → saldo, versión
+    Svc-->>Cliente: 200 estado actual
+
+    Note over Cliente,ES: TIME-TRAVEL
+    Cliente->>Svc: GET /accounts/{id}?at=2
+    Svc->>ES: loadUpTo(id, 2)
+    ES-->>Svc: primeros 2 eventos
+    Svc-->>Cliente: 200 estado en la versión 2

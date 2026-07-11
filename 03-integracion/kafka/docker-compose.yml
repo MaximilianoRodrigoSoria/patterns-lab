@@ -1,0 +1,14 @@
+# Levanta la demo de Kafka (broker en memoria; conceptos: topic-log, offset, key).
+#   docker compose up --build
+#   curl -X POST "localhost:8080/orders?amount=1500"   # produce (devuelve offset)
+#   curl -X POST "localhost:8080/orders?amount=900"
+#   curl localhost:8080/topic       # el log con offsets
+#   curl localhost:8080/consumed    # el consumidor procesó cada uno una vez (offset avanza)
+services:
+  kafka-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: kafka-demo
+    ports:
+      - "8080:8080"

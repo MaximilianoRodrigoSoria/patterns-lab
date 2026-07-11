@@ -1,0 +1,17 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: correlation-id-demo
+
+# URL base del servicio downstream. En la demo apunta al propio servicio para ser
+# auto-contenida; en un sistema real sería la URL del microservicio de inventario.
+demo:
+  downstream-base-url: http://localhost:8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

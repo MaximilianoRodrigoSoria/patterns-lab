@@ -1,0 +1,57 @@
+{
+  "info": {
+    "name": "Event Sourcing demo",
+    "description": "Cuenta event-sourced: eventos como fuente de verdad, estado por replay, time-travel. Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256 - https://www.linkedin.com/in/soriamaximilianorodrigo/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Abrir cuenta",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"owner\": \"Maxi\"\n}" },
+        "url": { "raw": "http://localhost:8080/api/v1/accounts", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api","v1","accounts"] }
+      }
+    },
+    {
+      "name": "2. Depositar $500",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"amountCents\": 50000\n}" },
+        "url": { "raw": "http://localhost:8080/api/v1/accounts/{{id}}/deposit", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api","v1","accounts","{{id}}","deposit"] }
+      }
+    },
+    {
+      "name": "3. Extraer $200",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"amountCents\": 20000\n}" },
+        "url": { "raw": "http://localhost:8080/api/v1/accounts/{{id}}/withdraw", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api","v1","accounts","{{id}}","withdraw"] }
+      }
+    },
+    {
+      "name": "4. Estado actual (replay)",
+      "request": {
+        "method": "GET", "header": [],
+        "url": { "raw": "http://localhost:8080/api/v1/accounts/{{id}}", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api","v1","accounts","{{id}}"] }
+      }
+    },
+    {
+      "name": "5. Log de eventos (fuente de verdad)",
+      "request": {
+        "method": "GET", "header": [],
+        "url": { "raw": "http://localhost:8080/api/v1/accounts/{{id}}/events", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api","v1","accounts","{{id}}","events"] }
+      }
+    },
+    {
+      "name": "6. Time-travel (estado hasta la versión 2)",
+      "request": {
+        "method": "GET", "header": [],
+        "url": { "raw": "http://localhost:8080/api/v1/accounts/{{id}}?at=2", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api","v1","accounts","{{id}}"], "query": [{ "key": "at", "value": "2" }] }
+      }
+    }
+  ]
+}

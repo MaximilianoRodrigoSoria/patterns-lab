@@ -1,0 +1,13 @@
+%% Bloqueo pesimista: SELECT ... FOR UPDATE serializa el acceso a la butaca
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+flowchart TB
+    T1[Tx A: reservar A1] -->|SELECT A1 FOR UPDATE| LOCK[(fila A1 bloqueada)]
+    T2[Tx B: reservar A1] -->|SELECT A1 FOR UPDATE espera| LOCK
+    LOCK --> CHK{A libre?}
+    CHK -->|si| SET[A marca reservada y commitea]
+    SET -->|libera el lock| T2
+    T2 --> CHK2{B: sigue libre?}
+    CHK2 -->|no, ya reservada| REJ[409 seat_taken]
+    classDef c fill:#0F2A3F,stroke:#14B8A6,color:#fff;
+    class LOCK,REJ c;

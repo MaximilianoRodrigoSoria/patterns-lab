@@ -1,0 +1,46 @@
+{
+  "info": {
+    "name": "Transactional Outbox demo",
+    "description": "Pedido + evento en la misma tx (tabla outbox); relay publica al broker. Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256 - https://www.linkedin.com/in/soriamaximilianorodrigo/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Crear pedido (order + outbox en misma tx)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"customer\": \"Maxi\",\n  \"amountCents\": 150000\n}" },
+        "url": { "raw": "http://localhost:8080/api/v1/orders", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api","v1","orders"] }
+      }
+    },
+    {
+      "name": "2. Ver outbox (published true al publicar)",
+      "request": {
+        "method": "GET", "header": [],
+        "url": { "raw": "http://localhost:8080/api/v1/outbox", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api","v1","outbox"] }
+      }
+    },
+    {
+      "name": "3. Ver eventos publicados por el relay",
+      "request": {
+        "method": "GET", "header": [],
+        "url": { "raw": "http://localhost:8080/api/v1/published", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api","v1","published"] }
+      }
+    },
+    {
+      "name": "4a. Simular caída del broker",
+      "request": {
+        "method": "POST", "header": [],
+        "url": { "raw": "http://localhost:8080/api/v1/broker/down?value=true", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api","v1","broker","down"], "query": [{ "key": "value", "value": "true" }] }
+      }
+    },
+    {
+      "name": "4b. Recuperar broker (dispara reintento)",
+      "request": {
+        "method": "POST", "header": [],
+        "url": { "raw": "http://localhost:8080/api/v1/broker/down?value=false", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api","v1","broker","down"], "query": [{ "key": "value", "value": "false" }] }
+      }
+    }
+  ]
+}

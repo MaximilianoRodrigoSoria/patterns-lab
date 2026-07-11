@@ -1,0 +1,13 @@
+# Demo de autenticación por API Key: filtro valida el header X-API-Key.
+#   docker compose up --build
+#   curl localhost:8080/public
+#   curl localhost:8080/api/data                          # 401 sin key
+#   curl localhost:8080/api/data -H "X-API-Key: key-maxi-123"
+services:
+  api-keys-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: api-keys-demo
+    ports:
+      - "8080:8080"

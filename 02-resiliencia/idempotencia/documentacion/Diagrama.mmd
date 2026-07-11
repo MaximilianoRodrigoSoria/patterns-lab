@@ -1,0 +1,11 @@
+%% Idempotencia: misma Idempotency-Key -> mismo resultado, sin re-ejecutar
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+flowchart TD
+    A[POST /pay + Idempotency-Key] --> B{la clave ya existe?}
+    B -->|no| C[ejecuta cobro] --> D[guarda key -> resultado] --> E[responde replayed=false]
+    B -->|si| F[devuelve resultado guardado replayed=true - NO cobra]
+    classDef ok fill:#E6F5F1,stroke:#0D9488,color:#0F2A3F;
+    classDef rep fill:#FFF7ED,stroke:#F59E0B,color:#7C4A03;
+    class E ok;
+    class F rep;

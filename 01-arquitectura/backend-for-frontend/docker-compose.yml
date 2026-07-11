@@ -1,0 +1,12 @@
+# Levanta la demo de BFF (BFF + servicios internos en una sola app).
+#   docker compose up --build
+# Una sola llamada arma la home móvil, agregando 3 servicios:
+#   curl "localhost:8080/bff/mobile/home?userId=5"
+services:
+  bff-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: bff-demo
+    ports:
+      - "8080:8080"

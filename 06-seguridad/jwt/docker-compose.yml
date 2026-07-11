@@ -1,0 +1,12 @@
+# Demo self-contained de JWT (HS256, firmado/verificado a mano).
+#   docker compose up --build
+#   curl -X POST localhost:8080/login -H 'Content-Type: application/json' -d '{"username":"maxi","password":"secret"}'
+#   curl localhost:8080/me -H "Authorization: Bearer <token>"
+services:
+  jwt-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: jwt-demo
+    ports:
+      - "8080:8080"

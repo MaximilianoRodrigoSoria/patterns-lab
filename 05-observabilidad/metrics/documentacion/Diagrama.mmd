@@ -1,0 +1,15 @@
+%% Metrics: un endpoint alimenta counter/timer/gauge, expuestos en /actuator/prometheus
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+flowchart LR
+    REQ[GET /checkout] --> SVC[CheckoutService]
+    SVC -->|increment| C[Counter orders.placed.total]
+    SVC -->|record| T[Timer orders.processing.time]
+    SVC -->|set| G[Gauge orders.inflight]
+    C --> REG[(MeterRegistry Prometheus)]
+    T --> REG
+    G --> REG
+    REG --> EP[/actuator/prometheus/]
+    EP --> PROM[Prometheus scrape] --> GRAF[Grafana dashboards y alertas]
+    classDef c fill:#0F2A3F,stroke:#14B8A6,color:#fff;
+    class SVC,REG,EP c;

@@ -1,0 +1,25 @@
+{
+  "info": {
+    "name": "Strangler Fig demo",
+    "description": "Fachada que migra de legacy a modern por operación, en caliente. Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256 - https://www.linkedin.com/in/soriamaximilianorodrigo/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Estado de migración",
+      "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/admin/migration", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["admin","migration"] } }
+    },
+    {
+      "name": "Price (servedBy: modern)",
+      "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/shop/price/KB-01", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["shop","price","KB-01"] } }
+    },
+    {
+      "name": "Catalog (servedBy: legacy)",
+      "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/shop/catalog", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["shop","catalog"] } }
+    },
+    {
+      "name": "Migrar catalog a modern",
+      "request": { "method": "POST", "header": [], "url": { "raw": "http://localhost:8080/admin/migrate?operation=catalog&target=modern", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["admin","migrate"], "query": [{ "key": "operation", "value": "catalog" }, { "key": "target", "value": "modern" }] } }
+    }
+  ]
+}

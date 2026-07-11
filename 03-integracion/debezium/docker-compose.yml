@@ -1,0 +1,14 @@
+# Levanta la demo de Debezium (conector CDC simulado; envelope op/before/after).
+#   docker compose up --build
+#   curl -X POST "localhost:8080/products/P1?name=Teclado&price=1500"  # op "c"
+#   curl -X PUT  "localhost:8080/products/P1?name=Teclado&price=1300"  # op "u" (before+after)
+#   curl -X DELETE localhost:8080/products/P1                           # op "d" (after null)
+#   curl localhost:8080/debezium/events   # los eventos con formato Debezium
+services:
+  debezium-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: debezium-demo
+    ports:
+      - "8080:8080"

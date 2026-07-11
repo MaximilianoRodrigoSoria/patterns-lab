@@ -1,0 +1,12 @@
+%% Structured Logging: el MDC aporta contexto y el encoder emite cada evento como JSON
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+flowchart LR
+    REQ[GET /order userId=U-42] --> SVC[OrderService]
+    SVC -->|MDC.put traceId, userId| MDC[(MDC por hilo)]
+    SVC -->|log.info order placed| ENC[Encoder JSON - logback]
+    MDC --> ENC
+    ENC --> OUT[Linea JSON: timestamp, level, message, traceId, userId]
+    OUT --> AGG[Agregador: ELK / Loki / Datadog]
+    classDef c fill:#0F2A3F,stroke:#14B8A6,color:#fff;
+    class SVC,ENC,MDC c;

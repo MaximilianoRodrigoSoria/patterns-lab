@@ -1,0 +1,28 @@
+%% Saga orquestada: caso feliz y compensacion ante fallo en shipping
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+sequenceDiagram
+    autonumber
+    participant Cliente
+    participant Orq as SagaOrchestrator
+    participant Pay as payment
+    participant Inv as inventory
+    participant Ship as shipping
+
+    Cliente->>Orq: POST /api/v1/orders
+    Orq->>Pay: execute()
+    Pay-->>Orq: OK (pago reservado)
+    Orq->>Inv: execute()
+    Inv-->>Orq: OK (inventario reservado)
+    Orq->>Ship: execute()
+
+    alt Todos los pasos OK
+        Ship-->>Orq: OK (envio agendado)
+        Orq-->>Cliente: 200 CONFIRMED
+    else Falla shipping
+        Ship-->>Orq: throw (sin cobertura)
+        Note over Orq: compensar en orden INVERSO (LIFO)
+        Orq->>Inv: compensate() (liberar inventario)
+        Orq->>Pay: compensate() (reembolsar pago)
+        Orq-->>Cliente: 200 REVERTED (failedStep=shipping)
+    end

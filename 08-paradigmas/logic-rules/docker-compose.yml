@@ -1,0 +1,12 @@
+# Paradigma lógico (por reglas): declarás HECHOS y REGLAS; el motor infiere el resultado.
+#   docker compose up --build
+#   curl "localhost:8080/evaluate?vip=true&subtotal=1200"   # el motor evalúa las reglas
+#   curl "localhost:8080/rules"                             # lista las reglas declaradas
+services:
+  logic-rules:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: logic-rules
+    ports:
+      - "8080:8080"

@@ -1,0 +1,12 @@
+{
+  "info": {
+    "name": "Logic / Rules — carrito",
+    "description": "Motor de reglas: declaras hechos y reglas y el motor infiere el total. Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256 - https://www.linkedin.com/in/soriamaximilianorodrigo/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    { "name": "Evaluate (no VIP)", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/evaluate?vip=false&subtotal=1100", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["evaluate"], "query": [{ "key": "vip", "value": "false" }, { "key": "subtotal", "value": "1100" }] } } },
+    { "name": "Evaluate (VIP)", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/evaluate?vip=true&subtotal=1100", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["evaluate"], "query": [{ "key": "vip", "value": "true" }, { "key": "subtotal", "value": "1100" }] } } },
+    { "name": "Rules", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/rules", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["rules"] } } }
+  ]
+}

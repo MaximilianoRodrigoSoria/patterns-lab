@@ -1,0 +1,15 @@
+%% CDC: la base registra cambios en su log; el capturador los emite como eventos
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+flowchart LR
+    App[App] -->|INSERT/UPDATE/DELETE| DB[(Base)]
+    DB -->|registra| LOG[Transaction log - WAL/binlog]
+    LOG -->|lee desde LSN| CAP[Capturador CDC]
+    CAP -->|eventos de cambio| K[[Kafka / consumidores]]
+    K --> S[Search]
+    K --> W[Data Warehouse]
+    K --> C[Cache]
+    classDef db fill:#0F2A3F,stroke:#14B8A6,color:#fff;
+    classDef c fill:#E6F5F1,stroke:#0D9488,color:#0F2A3F;
+    class DB,LOG db;
+    class CAP,S,W,C c;

@@ -1,0 +1,11 @@
+{
+  "info": {
+    "name": "Concurrent (CompletableFuture + virtual threads) demo",
+    "description": "Ejecución paralela y race condition. Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256 - https://www.linkedin.com/in/soriamaximilianorodrigo/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    { "name": "Parallel (tiempos)", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/parallel?tasks=8", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["parallel"], "query": [{ "key": "tasks", "value": "8" }] } } },
+    { "name": "Race condition (inseguro vs atómico)", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/race?threads=8&iters=100000", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["race"], "query": [{ "key": "threads", "value": "8" }, { "key": "iters", "value": "100000" }] } } }
+  ]
+}

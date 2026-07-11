@@ -1,0 +1,23 @@
+{
+  "info": {
+    "name": "Backend for Frontend (BFF) demo",
+    "description": "BFF que agrega 3 servicios en una respuesta a medida de la home móvil. Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256 - https://www.linkedin.com/in/soriamaximilianorodrigo/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Home móvil (BFF agrega 3 servicios)",
+      "request": {
+        "method": "GET", "header": [],
+        "url": { "raw": "http://localhost:8080/bff/mobile/home?userId=5", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["bff","mobile","home"], "query": [{ "key": "userId", "value": "5" }] }
+      }
+    },
+    {
+      "name": "Servicio interno users (crudo)",
+      "request": {
+        "method": "GET", "header": [],
+        "url": { "raw": "http://localhost:8080/internal/users/5", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["internal","users","5"] }
+      }
+    }
+  ]
+}

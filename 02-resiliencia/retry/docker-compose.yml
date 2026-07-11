@@ -1,0 +1,14 @@
+# Levanta la demo de Retry.
+#   docker compose up --build
+#   curl -X POST "localhost:8080/reset?failures=2"   # fallará 2 veces y luego OK
+#   curl localhost:8080/fetch                          # OK en el intento 3 (2 reintentos)
+#   curl -X POST "localhost:8080/reset?failures=5"    # más fallos que reintentos
+#   curl localhost:8080/fetch                          # cae al FALLBACK
+services:
+  retry-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: retry-demo
+    ports:
+      - "8080:8080"

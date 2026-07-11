@@ -1,0 +1,24 @@
+%% BFF: una llamada del cliente, el BFF agrega varios servicios y adapta la respuesta
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+sequenceDiagram
+    autonumber
+    participant App as App móvil
+    participant BFF as BFF móvil
+    participant U as users
+    participant O as orders
+    participant R as recommendations
+
+    App->>BFF: GET /bff/mobile/home?userId=5
+    par el BFF orquesta
+        BFF->>U: GET /internal/users/5
+        U-->>BFF: nombre, tier
+    and
+        BFF->>O: GET /internal/orders?userId=5
+        O-->>BFF: pedidos
+    and
+        BFF->>R: GET /internal/recommendations?userId=5
+        R-->>BFF: sugerencias
+    end
+    Note over BFF: agrega + adapta a la pantalla
+    BFF-->>App: { greeting, ordersCount, lastOrder, topPicks }

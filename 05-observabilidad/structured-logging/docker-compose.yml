@@ -1,0 +1,12 @@
+# Levanta la demo de Structured Logging (logback + MDC, salida JSON).
+#   docker compose up --build
+#   curl "localhost:8080/order?userId=U-42"   # loguea en JSON con traceId y userId
+# Mirá los logs del contenedor: cada línea es un objeto JSON.
+services:
+  structured-logging-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: structured-logging-demo
+    ports:
+      - "8080:8080"

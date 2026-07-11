@@ -1,0 +1,64 @@
+{
+  "info": {
+    "name": "Keycloak - Resource Server demo",
+    "description": "Obtiene un token del realm patterns-lab en Keycloak y lo usa contra /api/public y /api/private. Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256 - https://www.linkedin.com/in/soriamaximilianorodrigo/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get token (Keycloak)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/x-www-form-urlencoded" }
+        ],
+        "url": {
+          "raw": "http://localhost:8081/realms/patterns-lab/protocol/openid-connect/token",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["realms", "patterns-lab", "protocol", "openid-connect", "token"]
+        },
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "client_id", "value": "demo" },
+            { "key": "username", "value": "user1" },
+            { "key": "password", "value": "user1" },
+            { "key": "grant_type", "value": "password" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET /api/public",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/public",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "public"]
+        }
+      }
+    },
+    {
+      "name": "GET /api/private",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{access_token}}" }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/private",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "private"]
+        }
+      }
+    }
+  ]
+}

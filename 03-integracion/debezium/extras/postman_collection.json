@@ -1,0 +1,13 @@
+{
+  "info": {
+    "name": "Debezium (conector CDC) demo",
+    "description": "Envelope Debezium op c/u/d + before/after. Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256 - https://www.linkedin.com/in/soriamaximilianorodrigo/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    { "name": "INSERT (op c)", "request": { "method": "POST", "header": [], "url": { "raw": "http://localhost:8080/products/P1?name=Teclado&price=1500", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["products","P1"], "query": [{ "key": "name", "value": "Teclado" }, { "key": "price", "value": "1500" }] } } },
+    { "name": "UPDATE (op u)", "request": { "method": "PUT", "header": [], "url": { "raw": "http://localhost:8080/products/P1?name=Teclado&price=1300", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["products","P1"], "query": [{ "key": "name", "value": "Teclado" }, { "key": "price", "value": "1300" }] } } },
+    { "name": "DELETE (op d)", "request": { "method": "DELETE", "header": [], "url": { "raw": "http://localhost:8080/products/P1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["products","P1"] } } },
+    { "name": "Eventos Debezium", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/debezium/events", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["debezium","events"] } } }
+  ]
+}

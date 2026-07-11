@@ -1,0 +1,16 @@
+# Levanta la demo de Circuit Breaker.
+#   docker compose up --build
+# 1) todo OK:        curl localhost:8080/pay/ORD-1
+# 2) romper la dep:  curl -X POST "localhost:8080/flaky?fail=true"
+# 3) llamar 5+ veces y ver el fallback + el circuito abierto:
+#    for i in 1 2 3 4 5 6; do curl localhost:8080/pay/ORD-$i; echo; done
+#    curl localhost:8080/cb/state     # OPEN
+# 4) recuperar:      curl -X POST "localhost:8080/flaky?fail=false"  (tras 5s pasa a HALF_OPEN y cierra)
+services:
+  circuit-breaker-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: circuit-breaker-demo
+    ports:
+      - "8080:8080"

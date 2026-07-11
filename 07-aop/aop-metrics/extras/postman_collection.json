@@ -1,0 +1,29 @@
+{
+  "info": {
+    "name": "AOP - metrics demo (@Timed)",
+    "description": "Prueba el aspecto de metricas/timing: cada metodo @Timed suma conteo y duracion, expuestos en GET /metrics-aop. Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256 - https://www.linkedin.com/in/soriamaximilianorodrigo/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Fibonacci 30 (@Timed)",
+      "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/api/v1/fibonacci/30", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api","v1","fibonacci","30"] } }
+    },
+    {
+      "name": "Fibonacci 35 (@Timed)",
+      "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/api/v1/fibonacci/35", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api","v1","fibonacci","35"] } }
+    },
+    {
+      "name": "Prime 1000003 (@Timed)",
+      "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/api/v1/prime/1000003", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api","v1","prime","1000003"] } }
+    },
+    {
+      "name": "Metrics AOP (conteo + duracion por metodo)",
+      "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/metrics-aop", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["metrics-aop"] } }
+    },
+    {
+      "name": "Health",
+      "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/actuator/health", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["actuator","health"] } }
+    }
+  ]
+}

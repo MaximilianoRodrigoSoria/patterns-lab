@@ -1,0 +1,190 @@
+{
+  "ecosystem": "base-referencia",
+  "generated_at": "2026-07-04T13:25:27.702682+00:00",
+  "service_count": 2,
+  "nodes": [
+    {
+      "id": "Service::base-api",
+      "label": "base-api",
+      "type": "Service",
+      "service_type": "spring-boot"
+    },
+    {
+      "id": "DTO::base-api::CreateExampleRequest",
+      "label": "CreateExampleRequest",
+      "type": "DTO",
+      "owner": "base-api"
+    },
+    {
+      "id": "DTO::base-api::ExampleResponse",
+      "label": "ExampleResponse",
+      "type": "DTO",
+      "owner": "base-api"
+    },
+    {
+      "id": "DTO::base-api::ErrorResponse",
+      "label": "ErrorResponse",
+      "type": "DTO",
+      "owner": "base-api"
+    },
+    {
+      "id": "DTO::base-api::BadRequestException",
+      "label": "BadRequestException",
+      "type": "DTO",
+      "owner": "base-api"
+    },
+    {
+      "id": "DTO::base-api::PageResponse",
+      "label": "PageResponse",
+      "type": "DTO",
+      "owner": "base-api"
+    },
+    {
+      "id": "Service::base-bo",
+      "label": "base-bo",
+      "type": "Service",
+      "service_type": "react"
+    },
+    {
+      "id": "DTO::base-bo::LoginRequest",
+      "label": "LoginRequest",
+      "type": "DTO",
+      "owner": "base-bo"
+    },
+    {
+      "id": "DTO::base-bo::LoginResponse",
+      "label": "LoginResponse",
+      "type": "DTO",
+      "owner": "base-bo"
+    },
+    {
+      "id": "DTO::base-bo::loginSchema",
+      "label": "loginSchema",
+      "type": "DTO",
+      "owner": "base-bo"
+    },
+    {
+      "id": "DTO::base-bo::CreateExampleRequest",
+      "label": "CreateExampleRequest",
+      "type": "DTO",
+      "owner": "base-bo"
+    },
+    {
+      "id": "DTO::base-bo::UpdateExampleRequest",
+      "label": "UpdateExampleRequest",
+      "type": "DTO",
+      "owner": "base-bo"
+    },
+    {
+      "id": "DTO::base-bo::createExampleSchema",
+      "label": "createExampleSchema",
+      "type": "DTO",
+      "owner": "base-bo"
+    },
+    {
+      "id": "DTO::base-bo::PageResponse",
+      "label": "PageResponse",
+      "type": "DTO",
+      "owner": "base-bo"
+    },
+    {
+      "id": "DTO::base-bo::profileSchema",
+      "label": "profileSchema",
+      "type": "DTO",
+      "owner": "base-bo"
+    },
+    {
+      "id": "DTO::base-bo::brandingSchema",
+      "label": "brandingSchema",
+      "type": "DTO",
+      "owner": "base-bo"
+    },
+    {
+      "id": "DTO::base-bo::envSchema",
+      "label": "envSchema",
+      "type": "DTO",
+      "owner": "base-bo"
+    }
+  ],
+  "edges": [
+    {
+      "source": "Service::base-api",
+      "target": "DTO::base-api::CreateExampleRequest",
+      "type": "USES_DTO"
+    },
+    {
+      "source": "Service::base-api",
+      "target": "DTO::base-api::ExampleResponse",
+      "type": "USES_DTO"
+    },
+    {
+      "source": "Service::base-api",
+      "target": "DTO::base-api::ErrorResponse",
+      "type": "USES_DTO"
+    },
+    {
+      "source": "Service::base-api",
+      "target": "DTO::base-api::BadRequestException",
+      "type": "USES_DTO"
+    },
+    {
+      "source": "Service::base-api",
+      "target": "DTO::base-api::PageResponse",
+      "type": "USES_DTO"
+    },
+    {
+      "source": "Service::base-bo",
+      "target": "DTO::base-bo::LoginRequest",
+      "type": "USES_DTO"
+    },
+    {
+      "source": "Service::base-bo",
+      "target": "DTO::base-bo::LoginResponse",
+      "type": "USES_DTO"
+    },
+    {
+      "source": "Service::base-bo",
+      "target": "DTO::base-bo::loginSchema",
+      "type": "USES_DTO"
+    },
+    {
+      "source": "Service::base-bo",
+      "target": "DTO::base-bo::CreateExampleRequest",
+      "type": "USES_DTO"
+    },
+    {
+      "source": "Service::base-bo",
+      "target": "DTO::base-bo::UpdateExampleRequest",
+      "type": "USES_DTO"
+    },
+    {
+      "source": "Service::base-bo",
+      "target": "DTO::base-bo::createExampleSchema",
+      "type": "USES_DTO"
+    },
+    {
+      "source": "Service::base-bo",
+      "target": "DTO::base-bo::PageResponse",
+      "type": "USES_DTO"
+    },
+    {
+      "source": "Service::base-bo",
+      "target": "DTO::base-bo::profileSchema",
+      "type": "USES_DTO"
+    },
+    {
+      "source": "Service::base-bo",
+      "target": "DTO::base-bo::brandingSchema",
+      "type": "USES_DTO"
+    },
+    {
+      "source": "Service::base-bo",
+      "target": "DTO::base-bo::envSchema",
+      "type": "USES_DTO"
+    }
+  ],
+  "shared_topics": [],
+  "gaps": {
+    "orphan_topics": []
+  }
+}

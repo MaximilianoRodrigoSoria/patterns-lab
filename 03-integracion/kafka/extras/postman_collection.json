@@ -1,0 +1,12 @@
+{
+  "info": {
+    "name": "Kafka (conceptos) demo",
+    "description": "Topic-log, offset y consumo. Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256 - https://www.linkedin.com/in/soriamaximilianorodrigo/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    { "name": "Producir orden", "request": { "method": "POST", "header": [], "url": { "raw": "http://localhost:8080/orders?amount=1500", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["orders"], "query": [{ "key": "amount", "value": "1500" }] } } },
+    { "name": "Ver el topic (log)", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/topic", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["topic"] } } },
+    { "name": "Ver consumido", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/consumed", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["consumed"] } } }
+  ]
+}

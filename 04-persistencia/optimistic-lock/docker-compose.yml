@@ -1,0 +1,16 @@
+# Levanta la API demo de Bloqueo Optimista (JPA @Version, H2 embebido).
+#   docker compose up --build
+# 1) leer una cuenta (mirá el campo "version"):
+#   curl localhost:8080/accounts/1
+# 2) actualizar con la versión correcta (incrementa version):
+#   curl -X PUT localhost:8080/accounts/1 -H 'Content-Type: application/json' -d '{"balanceCents":200000,"version":0}'
+# 3) reintentar con la versión vieja -> 409 Conflict (lost update evitado):
+#   curl -i -X PUT localhost:8080/accounts/1 -H 'Content-Type: application/json' -d '{"balanceCents":999999,"version":0}'
+services:
+  optimistic-lock-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: optimistic-lock-demo
+    ports:
+      - "8080:8080"

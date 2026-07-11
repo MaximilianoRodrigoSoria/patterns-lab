@@ -1,0 +1,12 @@
+# Paradigma imperativo/procedural: total del carrito calculado paso a paso con bucles y variables temporales.
+#   docker compose up --build
+#   curl "localhost:8080/total?vip=true"     # calcula el total imperativamente
+#   curl "localhost:8080/trace?vip=true"     # muestra los pasos (mutación de estado)
+services:
+  imperative-procedural:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: imperative-procedural
+    ports:
+      - "8080:8080"

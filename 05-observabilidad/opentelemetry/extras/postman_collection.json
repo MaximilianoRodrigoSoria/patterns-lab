@@ -1,0 +1,11 @@
+{
+  "info": {
+    "name": "OpenTelemetry (conceptual) demo",
+    "description": "Spans/traces/context con un Tracer en memoria. Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256 - https://www.linkedin.com/in/soriamaximilianorodrigo/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    { "name": "work (span padre + hijo)", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/work", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["work"] } } },
+    { "name": "traces (todos los spans)", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/traces", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["traces"] } } }
+  ]
+}

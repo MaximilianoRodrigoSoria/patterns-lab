@@ -1,0 +1,11 @@
+%% Distributed Tracing: ServiceA propaga el traceId a ServiceB; ambos spans forman una traza
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+flowchart LR
+    REQ[GET /trace] --> A[ServiceA - span handle-request traceId=T spanId=A]
+    A -->|propaga header traceparent: traceId=T parent=A| B[ServiceB - span load-inventory traceId=T spanId=B parent=A]
+    A --> ASM[Traza ensamblada por traceId]
+    B --> ASM
+    ASM --> OUT[traceId T con spans de service-a y service-b]
+    classDef c fill:#0F2A3F,stroke:#14B8A6,color:#fff;
+    class A,B,ASM c;

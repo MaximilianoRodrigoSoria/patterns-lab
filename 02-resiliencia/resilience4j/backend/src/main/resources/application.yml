@@ -1,0 +1,28 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: resilience4j-demo
+
+# Retry (transitorios) + Circuit Breaker (fallos sostenidos) sobre la misma instancia "svc".
+resilience4j:
+  retry:
+    instances:
+      svc:
+        max-attempts: 3
+        wait-duration: 100ms
+        retry-exceptions:
+          - java.lang.IllegalStateException
+  circuitbreaker:
+    instances:
+      svc:
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 5s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,circuitbreakers,retries

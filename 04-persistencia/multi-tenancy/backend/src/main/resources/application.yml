@@ -1,0 +1,24 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: multi-tenancy-demo
+  datasource:
+    url: jdbc:h2:mem:multitenancy;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+  h2:
+    console:
+      enabled: true   # http://localhost:8080/h2-console (jdbc:h2:mem:multitenancy)
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

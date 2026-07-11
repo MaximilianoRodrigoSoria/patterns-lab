@@ -1,0 +1,12 @@
+# Paradigma orientado a objetos: objetos Cart/Item con comportamiento y descuentos polimórficos.
+#   docker compose up --build
+#   curl "localhost:8080/total?vip=true"     # total armado por polimorfismo
+#   curl "localhost:8080/discounts"          # descuentos aplicados (jerarquía Discount)
+services:
+  object-oriented:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: object-oriented
+    ports:
+      - "8080:8080"

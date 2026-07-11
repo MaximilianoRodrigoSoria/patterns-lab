@@ -1,0 +1,65 @@
+{
+  "info": {
+    "name": "Spring Security — Basic Auth demo",
+    "description": "Endpoints /public, /user y /admin protegidos con Spring Security (HTTP Basic + roles). Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256 - https://www.linkedin.com/in/soriamaximilianorodrigo/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET /public (sin auth)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/public",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["public"]
+        }
+      }
+    },
+    {
+      "name": "GET /user (Basic user:user)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            { "key": "username", "value": "user", "type": "string" },
+            { "key": "password", "value": "user", "type": "string" }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8080/user",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["user"]
+        }
+      }
+    },
+    {
+      "name": "GET /admin (Basic admin:admin)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "auth": {
+          "type": "basic",
+          "basic": [
+            { "key": "username", "value": "admin", "type": "string" },
+            { "key": "password", "value": "admin", "type": "string" }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8080/admin",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["admin"]
+        }
+      }
+    }
+  ]
+}

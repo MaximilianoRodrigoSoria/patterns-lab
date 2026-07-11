@@ -1,0 +1,12 @@
+# Levanta la demo de Time Limiter (timeout de 1s).
+#   docker compose up --build
+#   curl "localhost:8080/slow?ms=300"    # OK en 300ms
+#   curl "localhost:8080/slow?ms=1500"   # TIMEOUT (excede 1s)
+services:
+  time-limiter-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: time-limiter-demo
+    ports:
+      - "8080:8080"

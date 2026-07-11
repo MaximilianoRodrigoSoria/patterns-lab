@@ -1,0 +1,12 @@
+%% API Keys: filtro que valida X-API-Key contra un store en memoria antes del controller
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+flowchart TD
+    A[Request GET /api/data] --> B[ApiKeyFilter lee header X-API-Key]
+    B --> C[ApiKeyStore.resolve key]
+    C --> D{Key valida?}
+    D -->|No| E[401 - error invalid or missing API key]
+    D -->|Si| F[Setea cliente en el request y sigue la cadena]
+    F --> G[ApiController responde datos + cliente]
+    classDef c fill:#0F2A3F,stroke:#14B8A6,color:#fff;
+    class A,B,C,D,E,F,G c;

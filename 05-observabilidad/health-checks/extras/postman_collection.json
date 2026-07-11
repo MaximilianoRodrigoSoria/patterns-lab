@@ -1,0 +1,14 @@
+{
+  "info": {
+    "name": "Health Checks (Actuator) demo",
+    "description": "HealthIndicator custom + liveness/readiness. Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256 - https://www.linkedin.com/in/soriamaximilianorodrigo/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    { "name": "inventory (negocio)", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/inventory", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["inventory"] } } },
+    { "name": "health (global)", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/actuator/health", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["actuator","health"] } } },
+    { "name": "liveness probe", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/actuator/health/liveness", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["actuator","health","liveness"] } } },
+    { "name": "readiness probe", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/actuator/health/readiness", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["actuator","health","readiness"] } } },
+    { "name": "degradar warehouse (readiness DOWN)", "request": { "method": "POST", "header": [], "url": { "raw": "http://localhost:8080/inventory/warehouse?reachable=false", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["inventory","warehouse"], "query": [{ "key": "reachable", "value": "false" }] } } }
+  ]
+}

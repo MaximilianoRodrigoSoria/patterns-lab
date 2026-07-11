@@ -1,0 +1,13 @@
+%% Health Checks: liveness reinicia; readiness (con indicator custom) enruta tráfico
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+flowchart TD
+    K8S[Kubernetes / Load Balancer] -->|poll| LIVE[/actuator/health/liveness/]
+    K8S -->|poll| READY[/actuator/health/readiness/]
+    LIVE --> LS[livenessState] -->|DOWN| RESTART[Reiniciar el pod]
+    READY --> RS[readinessState]
+    READY --> IND[InventoryHealthIndicator custom]
+    IND -->|warehouse DOWN| OUT[Sacar del balanceo - no reinicia]
+    IND -->|warehouse UP| IN[Recibe trafico]
+    classDef c fill:#0F2A3F,stroke:#14B8A6,color:#fff;
+    class LIVE,READY,IND c;

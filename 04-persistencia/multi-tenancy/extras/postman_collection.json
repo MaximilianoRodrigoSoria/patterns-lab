@@ -1,0 +1,13 @@
+{
+  "info": {
+    "name": "Multi-tenancy (discriminador tenant_id) demo",
+    "description": "Aislamiento por columna discriminadora: el mismo endpoint devuelve datos distintos segun el header X-Tenant-ID; sin el header -> 400. Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256 - https://www.linkedin.com/in/soriamaximilianorodrigo/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    { "name": "Clientes de acme", "request": { "method": "GET", "header": [{ "key": "X-Tenant-ID", "value": "acme" }], "url": { "raw": "http://localhost:8080/customers", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["customers"] } } },
+    { "name": "Clientes de globex", "request": { "method": "GET", "header": [{ "key": "X-Tenant-ID", "value": "globex" }], "url": { "raw": "http://localhost:8080/customers", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["customers"] } } },
+    { "name": "Crear cliente en acme", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "X-Tenant-ID", "value": "acme" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Nuevo\",\n  \"email\": \"nuevo@acme.com\"\n}" }, "url": { "raw": "http://localhost:8080/customers", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["customers"] } } },
+    { "name": "Sin X-Tenant-ID (400)", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/customers", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["customers"] } } }
+  ]
+}

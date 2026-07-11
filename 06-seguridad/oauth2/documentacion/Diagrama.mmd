@@ -1,0 +1,15 @@
+%% OAuth2: flujo client_credentials - el cliente obtiene un JWT y lo usa para entrar a un recurso protegido
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+flowchart TD
+    A[Cliente machine-to-machine] -->|POST /oauth/token client_id + client_secret| B[TokenController]
+    B --> C{ClientStore valida credenciales}
+    C -->|invalidas| D[401 invalid_client]
+    C -->|validas| E[JwtService.issue firma HS256] --> F[access_token JWT Bearer expires_in=3600]
+    F --> G[Cliente guarda el access_token]
+    G -->|GET /api/resource Authorization: Bearer JWT| H[ResourceController]
+    H --> I{JwtService.verify firma + exp}
+    I -->|invalido o expirado| J[401 invalid_token]
+    I -->|valido| K[200 resource: secret-data, client: sub]
+    classDef c fill:#0F2A3F,stroke:#14B8A6,color:#fff;
+    class K c;

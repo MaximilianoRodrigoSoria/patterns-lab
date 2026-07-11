@@ -1,0 +1,12 @@
+# Levanta la demo del paradigma EVENT-DRIVEN (bus de eventos en proceso de Spring).
+#   docker compose up --build
+#   curl -X POST localhost:8080/orders -H "Content-Type: application/json" -d '{"customer":"Maxi","amountCents":15000}'
+#   curl localhost:8080/events-log     # qué consumidores reaccionaron
+services:
+  event-driven-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: event-driven-demo
+    ports:
+      - "8080:8080"

@@ -1,0 +1,16 @@
+# Levanta la API demo del aspecto de metricas (@Timed). Se construye desde backend/Dockerfile.
+#   docker compose up --build
+# Luego probar:
+#   curl "http://localhost:8080/api/v1/fibonacci/30"   -> calcula (metodo @Timed)
+#   curl "http://localhost:8080/api/v1/prime/1000003"  -> chequea primo (metodo @Timed)
+#   curl "http://localhost:8080/metrics-aop"           -> conteo + duracion por metodo
+services:
+  aop-metrics-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: aop-metrics-demo
+    ports:
+      - "8080:8080"
+    environment:
+      AOP_METRICS_ENABLED: "true"

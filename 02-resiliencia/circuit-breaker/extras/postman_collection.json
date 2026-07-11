@@ -1,0 +1,13 @@
+{
+  "info": {
+    "name": "Circuit Breaker demo",
+    "description": "Resilience4j @CircuitBreaker con fallback. Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256 - https://www.linkedin.com/in/soriamaximilianorodrigo/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    { "name": "Pagar (protegido)", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/pay/ORD-1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["pay","ORD-1"] } } },
+    { "name": "Romper dependencia", "request": { "method": "POST", "header": [], "url": { "raw": "http://localhost:8080/flaky?fail=true", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["flaky"], "query": [{ "key": "fail", "value": "true" }] } } },
+    { "name": "Estado del circuito", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/cb/state", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["cb","state"] } } },
+    { "name": "Recuperar dependencia", "request": { "method": "POST", "header": [], "url": { "raw": "http://localhost:8080/flaky?fail=false", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["flaky"], "query": [{ "key": "fail", "value": "false" }] } } }
+  ]
+}

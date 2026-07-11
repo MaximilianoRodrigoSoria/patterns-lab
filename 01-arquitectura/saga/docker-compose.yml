@@ -1,0 +1,14 @@
+# Levanta la API demo de la saga orquestada.
+#   docker compose up --build
+# Caso feliz (CONFIRMED):
+#   curl -X POST localhost:8080/api/v1/orders -H 'Content-Type: application/json' -d '{"amount":1500,"items":3}'
+# Fallo en inventory -> compensa payment (REVERTED):
+#   curl -X POST localhost:8080/api/v1/orders -H 'Content-Type: application/json' -d '{"amount":1500,"items":3,"failAt":"inventory"}'
+services:
+  saga-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: saga-demo
+    ports:
+      - "8080:8080"

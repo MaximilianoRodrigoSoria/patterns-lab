@@ -1,0 +1,17 @@
+# Levanta la demo de Strangler Fig (fachada + legacy + modern en una app).
+#   docker compose up --build
+# Estado inicial: price ya en 'modern', catalog en 'legacy'
+#   curl localhost:8080/admin/migration
+#   curl localhost:8080/shop/price/KB-01      # servedBy: modern
+#   curl localhost:8080/shop/catalog          # servedBy: legacy
+# Migrar catalog al sistema nuevo (cutover en caliente):
+#   curl -X POST "localhost:8080/admin/migrate?operation=catalog&target=modern"
+#   curl localhost:8080/shop/catalog          # ahora servedBy: modern
+services:
+  strangler-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: strangler-demo
+    ports:
+      - "8080:8080"

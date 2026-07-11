@@ -1,0 +1,13 @@
+%% Event-driven: un productor publica un evento y varios consumidores desacoplados reaccionan
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+flowchart LR
+    API[POST /orders - productor] -->|publishEvent| BUS[Bus de eventos - ApplicationEventPublisher]
+    BUS -->|OrderPlacedEvent| L1[Facturacion - sincrono]
+    BUS -->|OrderPlacedEvent| L2[Stock - sincrono]
+    BUS -->|OrderPlacedEvent| L3[Notificacion - async]
+    L1 --> LOG[EventLog]
+    L2 --> LOG
+    L3 --> LOG
+    classDef c fill:#0F2A3F,stroke:#14B8A6,color:#fff;
+    class API,BUS c;

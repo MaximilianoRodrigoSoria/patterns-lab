@@ -1,0 +1,12 @@
+{
+  "info": {
+    "name": "Retry demo",
+    "description": "Resilience4j @Retry con fallback. Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256 - https://www.linkedin.com/in/soriamaximilianorodrigo/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    { "name": "Reset (fallar 2 veces)", "request": { "method": "POST", "header": [], "url": { "raw": "http://localhost:8080/reset?failures=2", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["reset"], "query": [{ "key": "failures", "value": "2" }] } } },
+    { "name": "Fetch (se recupera en el intento 3)", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/fetch", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["fetch"] } } },
+    { "name": "Reset (fallar 5 veces)", "request": { "method": "POST", "header": [], "url": { "raw": "http://localhost:8080/reset?failures=5", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["reset"], "query": [{ "key": "failures", "value": "5" }] } } }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "info": {
+    "name": "Metrics (Micrometer + Prometheus) demo",
+    "description": "Counter, timer y gauge expuestos en /actuator/prometheus. Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256 - https://www.linkedin.com/in/soriamaximilianorodrigo/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    { "name": "checkout (mueve las métricas)", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/checkout", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["checkout"] } } },
+    { "name": "actuator prometheus", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/actuator/prometheus", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["actuator","prometheus"] } } }
+  ]
+}

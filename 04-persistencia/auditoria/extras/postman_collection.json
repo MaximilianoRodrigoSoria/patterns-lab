@@ -1,0 +1,13 @@
+{
+  "info": {
+    "name": "JPA Auditing (auditoria) demo",
+    "description": "Auditoria automatica: @CreatedDate/@LastModifiedDate/@CreatedBy/@LastModifiedBy con AuditorAware desde el header X-User. Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256 - https://www.linkedin.com/in/soriamaximilianorodrigo/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    { "name": "Crear documento (X-User: maxi)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "X-User", "value": "maxi" }], "body": { "mode": "raw", "raw": "{\n  \"title\": \"Acta\",\n  \"content\": \"v1\"\n}" }, "url": { "raw": "http://localhost:8080/documents", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["documents"] } } },
+    { "name": "Actualizar documento (X-User: ana)", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "X-User", "value": "ana" }], "body": { "mode": "raw", "raw": "{\n  \"title\": \"Acta\",\n  \"content\": \"v2\"\n}" }, "url": { "raw": "http://localhost:8080/documents/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["documents","1"] } } },
+    { "name": "Leer documento 1", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/documents/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["documents","1"] } } },
+    { "name": "Crear sin X-User (createdBy=system)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"title\": \"Anon\",\n  \"content\": \"x\"\n}" }, "url": { "raw": "http://localhost:8080/documents", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["documents"] } } }
+  ]
+}

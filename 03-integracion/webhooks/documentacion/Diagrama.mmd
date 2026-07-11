@@ -1,0 +1,18 @@
+%% Webhooks: emisor firma con HMAC, receptor verifica
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+sequenceDiagram
+    autonumber
+    participant E as Emisor (proveedor)
+    participant R as Receptor (tu endpoint)
+
+    Note over E: ocurre un evento (order.paid)
+    Note over E: firma = HMAC-SHA256(payload, secreto)
+    E->>R: POST /receiver + X-Signature + payload
+    Note over R: recomputa HMAC(payload, secreto)
+    alt firma coincide
+        R-->>E: 200 aceptado
+    else firma inválida / ausente
+        R-->>E: 401 rechazado
+    end
+    Note over E: si no hay 2xx, reintenta (backoff) → receptor idempotente

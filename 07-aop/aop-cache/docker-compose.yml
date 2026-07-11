@@ -1,0 +1,16 @@
+# Levanta la API demo del aspecto de cache (@Cacheable). Se construye desde backend/Dockerfile.
+#   docker compose up --build
+# Luego probar (la 1a llamada tarda ~1.2s = MISS; la 2a responde al instante = HIT):
+#   time curl "http://localhost:8080/api/v1/products/42"   -> MISS (ejecuta el metodo)
+#   time curl "http://localhost:8080/api/v1/products/42"   -> HIT  (no ejecuta el metodo)
+#   curl "http://localhost:8080/api/v1/cache-stats"        -> contador de hits/misses
+services:
+  aop-cache-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: aop-cache-demo
+    ports:
+      - "8080:8080"
+    environment:
+      AOP_CACHE_ENABLED: "true"

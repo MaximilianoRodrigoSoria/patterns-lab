@@ -1,0 +1,15 @@
+# Levanta la API demo del correlation-id.
+#   docker compose up --build
+# Probar (observar el MISMO id en las 3 líneas de log y en el header de respuesta):
+#   curl -i -X POST http://localhost:8080/api/v1/orders
+#   curl -i -X POST http://localhost:8080/api/v1/orders -H "X-Correlation-Id: mi-trace-123"
+services:
+  correlation-id-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: correlation-id-demo
+    ports:
+      - "8080:8080"
+    environment:
+      DEMO_DOWNSTREAM_BASE_URL: "http://localhost:8080"

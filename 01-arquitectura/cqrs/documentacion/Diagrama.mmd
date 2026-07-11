@@ -1,0 +1,26 @@
+%% CQRS: comando -> evento -> proyeccion -> consulta
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+sequenceDiagram
+    autonumber
+    participant Cliente
+    participant CmdApi as Command API
+    participant CmdSvc as ProductCommandService
+    participant WStore as Write Store
+    participant Proj as ProductProjection
+    participant RStore as Read Store
+    participant QryApi as Query API
+
+    Note over Cliente,WStore: LADO ESCRITURA (comando)
+    Cliente->>CmdApi: POST /commands/products
+    CmdApi->>CmdSvc: handle(CreateProduct)
+    CmdSvc->>WStore: save(Product) (valida invariantes)
+    CmdSvc-->>Proj: publica ProductCreated
+    Proj->>RStore: put(ProductView denormalizada)
+    CmdApi-->>Cliente: 202 { id }
+
+    Note over Cliente,RStore: LADO LECTURA (consulta)
+    Cliente->>QryApi: GET /queries/products
+    QryApi->>RStore: findAll()
+    RStore-->>QryApi: List<ProductView>
+    QryApi-->>Cliente: 200 vistas listas para pantalla

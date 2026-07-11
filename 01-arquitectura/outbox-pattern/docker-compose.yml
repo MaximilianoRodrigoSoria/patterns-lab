@@ -1,0 +1,20 @@
+# Levanta la API demo del Transactional Outbox (H2 embebido, relay programado).
+#   docker compose up --build
+# 1) crear pedido (guarda order + evento en outbox, misma tx):
+#   curl -X POST localhost:8080/api/v1/orders -H 'Content-Type: application/json' -d '{"customer":"Maxi","amountCents":150000}'
+# 2) ver el outbox (published pasa a true cuando el relay publica):
+#   curl localhost:8080/api/v1/outbox
+# 3) ver lo publicado por el relay:
+#   curl localhost:8080/api/v1/published
+# 4) simular caída del broker y ver el reintento:
+#   curl -X POST "localhost:8080/api/v1/broker/down?value=true"   # cae
+#   curl -X POST localhost:8080/api/v1/orders -H 'Content-Type: application/json' -d '{"customer":"Ana","amountCents":90000}'
+#   curl -X POST "localhost:8080/api/v1/broker/down?value=false"  # se recupera -> el relay reintenta
+services:
+  outbox-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: outbox-demo
+    ports:
+      - "8080:8080"

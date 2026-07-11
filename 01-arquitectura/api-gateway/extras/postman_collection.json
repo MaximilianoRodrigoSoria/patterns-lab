@@ -1,0 +1,30 @@
+{
+  "info": {
+    "name": "API Gateway demo",
+    "description": "Gateway con auth de borde y enrutamiento a servicios internos. Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256 - https://www.linkedin.com/in/soriamaximilianorodrigo/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Sin API key -> 401",
+      "request": {
+        "method": "GET", "header": [],
+        "url": { "raw": "http://localhost:8080/api/users/5", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api","users","5"] }
+      }
+    },
+    {
+      "name": "Users vía gateway (con API key)",
+      "request": {
+        "method": "GET", "header": [{ "key": "X-Api-Key", "value": "demo-key" }],
+        "url": { "raw": "http://localhost:8080/api/users/5", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api","users","5"] }
+      }
+    },
+    {
+      "name": "Orders vía gateway (con API key)",
+      "request": {
+        "method": "GET", "header": [{ "key": "X-Api-Key", "value": "demo-key" }],
+        "url": { "raw": "http://localhost:8080/api/orders?userId=5", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api","orders"], "query": [{ "key": "userId", "value": "5" }] }
+      }
+    }
+  ]
+}

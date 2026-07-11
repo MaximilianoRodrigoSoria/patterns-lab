@@ -1,0 +1,12 @@
+# Levanta la demo del paradigma METAPROGRAMACIÓN (reflection + anotaciones custom en runtime).
+#   docker compose up --build
+#   curl "localhost:8080/introspect?class=Product"    # schema descubierto por reflexión
+#   curl "localhost:8080/invoke?method=priceWithTax"  # invoca un método por nombre
+services:
+  metaprogramming-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: metaprogramming-demo
+    ports:
+      - "8080:8080"

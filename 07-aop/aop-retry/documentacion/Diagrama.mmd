@@ -1,0 +1,16 @@
+%% Flujo del aspecto de reintentos (@Retryable, advice @Around)
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+flowchart TD
+    A["Cliente<br/>POST /payments/PAY-1?failTimes=2"] --> B["Proxy Spring AOP"]
+    B --> C{"Join point:<br/>metodo con @Retryable"}
+    C --> D["@Around RetryAspect.retry()<br/>maxAttempts=3, backoff=200ms"]
+    D --> E["intento n: proceed()"]
+    E --> F{"lanzo excepcion?"}
+    F -- No --> G["return resultado<br/>RetryLog: OK (intento n)"]
+    F -- "Si y n < max" --> H["sleep(backoff * n)<br/>RetryLog: FAIL (intento n)"]
+    H --> E
+    F -- "Si y n == max" --> I["re-lanza el ultimo error<br/>HTTP 500"]
+
+    classDef c fill:#0F2A3F,stroke:#14B8A6,color:#fff;
+    class A,B,C,D,E,F,G,H,I c;

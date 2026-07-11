@@ -1,0 +1,16 @@
+%% Reactivo: pipeline no bloqueante Flux/Mono sobre un event loop, con backpressure
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+flowchart LR
+    SRC[Publisher - Flux.range] -->|map| MAP[n al cuadrado]
+    MAP -->|filter| FIL[descarta pares]
+    FIL -->|delayElements| EMIT[emite en el tiempo]
+    EMIT --> SUB[Suscriptor - WebFlux]
+    SUB -.->|request N - backpressure| SRC
+    subgraph EventLoop [Netty event loop - pocos hilos]
+      MAP
+      FIL
+      EMIT
+    end
+    classDef c fill:#0F2A3F,stroke:#14B8A6,color:#fff;
+    class SRC,SUB c;

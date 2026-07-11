@@ -1,0 +1,12 @@
+# Levanta la demo de Bulkhead (máx 2 concurrentes).
+#   docker compose up --build
+#   # dispará 5 en paralelo: 2 completan, el resto da BULKHEAD_FULL
+#   for i in 1 2 3 4 5; do curl -s localhost:8080/work & done; wait
+services:
+  bulkhead-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: bulkhead-demo
+    ports:
+      - "8080:8080"

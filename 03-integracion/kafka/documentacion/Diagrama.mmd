@@ -1,0 +1,14 @@
+%% Kafka: productor -> topic log append-only -> consumidores con su offset
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+flowchart LR
+    P[Productor] -->|publish key=ORD-1| T
+    subgraph T[Topic orders - log append-only]
+      O0[off0] --> O1[off1] --> O2[off2]
+    end
+    T -->|poll desde committedOffset| C1[Consumidor A]
+    T -->|puede releer desde off0| C2[Consumidor B]
+    classDef t fill:#0F2A3F,stroke:#14B8A6,color:#fff;
+    classDef c fill:#E6F5F1,stroke:#0D9488,color:#0F2A3F;
+    class O0,O1,O2 t;
+    class C1,C2 c;

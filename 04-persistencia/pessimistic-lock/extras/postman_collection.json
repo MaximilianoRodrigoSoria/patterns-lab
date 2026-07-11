@@ -1,0 +1,13 @@
+{
+  "info": {
+    "name": "Pessimistic Lock (SELECT ... FOR UPDATE) demo",
+    "description": "Bloqueo pesimista: reservar una butaca bloquea la fila hasta el commit; segunda reserva -> 409. Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256 - https://www.linkedin.com/in/soriamaximilianorodrigo/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    { "name": "Listar butacas", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/seats", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["seats"] } } },
+    { "name": "Ver butaca A1", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/seats/A1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["seats","A1"] } } },
+    { "name": "Reservar A1", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"customer\": \"Maxi\"\n}" }, "url": { "raw": "http://localhost:8080/seats/A1/reserve", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["seats","A1","reserve"] } } },
+    { "name": "Reservar A1 de nuevo (409)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"customer\": \"Ana\"\n}" }, "url": { "raw": "http://localhost:8080/seats/A1/reserve", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["seats","A1","reserve"] } } }
+  ]
+}

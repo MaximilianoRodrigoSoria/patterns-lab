@@ -1,0 +1,12 @@
+# Levanta la demo del paradigma CONCURRENTE/PARALELO (CompletableFuture + virtual threads Java 21).
+#   docker compose up --build
+#   curl "localhost:8080/parallel?tasks=8"              # tiempos: secuencial vs paralelo
+#   curl "localhost:8080/race?threads=8&iters=100000"   # race condition: inseguro vs atómico
+services:
+  concurrent-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: concurrent-demo
+    ports:
+      - "8080:8080"

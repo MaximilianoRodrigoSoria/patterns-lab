@@ -1,0 +1,12 @@
+{
+  "info": {
+    "name": "Idempotencia demo",
+    "description": "Idempotency-Key: reintentar sin doble cobro. Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256 - https://www.linkedin.com/in/soriamaximilianorodrigo/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    { "name": "Pagar (1ra vez)", "request": { "method": "POST", "header": [{ "key": "Idempotency-Key", "value": "abc-123" }], "url": { "raw": "http://localhost:8080/pay?amount=1500", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["pay"], "query": [{ "key": "amount", "value": "1500" }] } } },
+    { "name": "Pagar (repetido, misma key)", "request": { "method": "POST", "header": [{ "key": "Idempotency-Key", "value": "abc-123" }], "url": { "raw": "http://localhost:8080/pay?amount=1500", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["pay"], "query": [{ "key": "amount", "value": "1500" }] } } },
+    { "name": "Pagar (otra key)", "request": { "method": "POST", "header": [{ "key": "Idempotency-Key", "value": "otra-999" }], "url": { "raw": "http://localhost:8080/pay?amount=1500", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["pay"], "query": [{ "key": "amount", "value": "1500" }] } } }
+  ]
+}

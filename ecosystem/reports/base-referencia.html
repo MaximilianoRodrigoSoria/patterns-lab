@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ecosistema base-referencia — MK5-Toolkit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#FFFFFF;--fog:#F4F5F4;--graphite:#141414;--slate:#3D3D3D;--mist:#C2C2C2;--muted:#5F6F66;--line:#ECECEC;--mint:#6AFF99;--mint-deep:#2FD478;--mint-soft:#D7FCE1;--mint-ink:#1A6B3F;--warn:#B7791F;--err:#D64545;--display:'Space Grotesk',sans-serif;--body:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;}
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:var(--body); background:var(--fog); color:var(--graphite); }
+  header { padding:22px 26px; border-bottom:1px solid var(--line); background:var(--paper); }
+  h1 { margin:0; font-family:var(--display); font-weight:700; font-size:21px; letter-spacing:-.02em; }
+  h1 span { color:var(--mint-deep); }
+  .sub { color:var(--muted); font-size:12px; margin-top:5px; font-family:var(--mono); letter-spacing:.02em; }
+  .kpis { display:flex; flex-wrap:wrap; gap:12px; padding:20px 26px; }
+  .kpi { background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:15px 18px; min-width:120px; }
+  .kpi b { font-family:var(--display); font-weight:700; font-size:26px; display:block; }
+  .kpi span { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.12em; }
+  section { padding:8px 26px 28px; }
+  h2 { font-family:var(--display); font-size:12px; text-transform:uppercase; letter-spacing:.14em; color:var(--slate);
+    border-left:3px solid var(--mint-deep); padding-left:10px; margin:26px 0 12px; }
+  .card { background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:16px; overflow:auto; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th,td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; text-transform:uppercase; font-size:11px; letter-spacing:.08em;
+    position:sticky; top:0; background:var(--paper); }
+  tr:hover td { background:var(--fog); }
+  input { font-family:var(--body); background:var(--fog); color:var(--graphite); border:1px solid var(--line);
+    border-radius:10px; padding:8px 12px; width:260px; margin-bottom:10px; }
+  .tag { font-size:11px; padding:2px 9px; border-radius:20px; background:var(--mint-soft); color:#1A6B3F; font-family:var(--mono); }
+  .mut { color:var(--mist); font-size:11px; }
+  .warn { color:var(--warn); } .ok { color:var(--mint-deep); }
+  code { font-family:var(--mono); background:var(--fog); padding:1px 5px; border-radius:5px; }
+  .card svg .gn { transition:transform .12s ease; }
+  .card svg .gn:hover { transform:translateY(-2px); }
+  .chip { display:inline-block; font-family:var(--mono); font-size:10.5px; padding:1px 9px; border-radius:20px;
+    background:var(--mint-soft); color:#1A6B3F; margin:2px 3px 2px 0; }
+  .chip.warn { background:#FFF2D6; color:var(--warn); }
+  .chip.more { background:var(--fog); color:var(--muted); }
+  .empty { color:var(--mist); font-style:italic; }
+</style></head><body>
+<header>
+  <h1><span>◆</span> Ecosistema base-referencia</h1>
+  <div class="sub">MK5-Toolkit · generado 2026-07-04T13:32:50</div>
+</header>
+<div class="kpis">
+  <div class="kpi"><b>2</b><span>servicios</span></div>
+  <div class="kpi"><b>0</b><span>llamadas REST</span></div>
+  <div class="kpi"><b>0</b><span>topics</span></div>
+  <div class="kpi"><b class="ok">0</b><span>topics huérfanos</span></div>
+  <div class="kpi"><b>0</b><span>entidades compartidas</span></div>
+</div>
+<section>
+  <h2>Diagrama del ecosistema <span style="font-weight:400;color:var(--mut);font-size:12px">— clic en un nodo: abre el detalle y resalta en ámbar el blast radius</span></h2>
+  <div class="card" style="text-align:center"><svg viewBox="0 0 552 152" width="100%" style="max-width:552px" xmlns="http://www.w3.org/2000/svg" font-family="Inter,sans-serif"><defs><filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.5" stdDeviation="2.5" flood-color="#141414" flood-opacity="0.10"/></filter></defs><g class="gn" data-sid="base-api" onclick="openSvc('base-api')"><rect x="45" y="46" width="212" height="60" rx="12" fill="#FFFFFF" stroke="#E2E2E2" stroke-width="1.4" filter="url(#sh)"/><rect x="45" y="46" width="5" height="60" rx="2.5" fill="#6AFF99"/><text x="151" y="68" text-anchor="middle" fill="#141414" font-size="12.5" font-weight="600" font-family="Space Grotesk,sans-serif">base-api</text><text x="151" y="82" text-anchor="middle" fill="#5F6F66" font-size="10.5" font-family="JetBrains Mono,monospace">spring-boot</text><text x="151" y="96" text-anchor="middle" fill="#B7791F" font-size="9.5" font-family="JetBrains Mono,monospace">3 ep</text><title>base-api</title></g><g class="gn" data-sid="base-bo" onclick="openSvc('base-bo')"><rect x="295" y="46" width="212" height="60" rx="12" fill="#FFFFFF" stroke="#E2E2E2" stroke-width="1.4" filter="url(#sh)"/><rect x="295" y="46" width="5" height="60" rx="2.5" fill="#6AFF99"/><text x="401" y="68" text-anchor="middle" fill="#141414" font-size="12.5" font-weight="600" font-family="Space Grotesk,sans-serif">base-bo</text><text x="401" y="82" text-anchor="middle" fill="#5F6F66" font-size="10.5" font-family="JetBrains Mono,monospace">react</text><text x="401" y="96" text-anchor="middle" fill="#B7791F" font-size="9.5" font-family="JetBrains Mono,monospace">10 ep</text><title>base-bo</title></g></svg></div>
+
+  <h2>Servicios</h2>
+  <div class="card">
+    <input id="fsvc" placeholder="filtrar servicios…" onkeyup="flt('fsvc','tsvc')">
+    <table id="tsvc"><thead><tr><th>Servicio</th><th>Tipo</th><th>Endpoints</th><th>Produce</th><th>Consume</th></tr></thead><tbody>
+    <tr onclick="openSvc('base-api')" style='cursor:pointer'><td><b>base-api</b> <span class='mut'>&#128269;</span></td><td><span class='tag'>spring-boot</span></td><td>3</td><td><span class='mut'>—</span></td><td><span class='mut'>—</span></td></tr><tr onclick="openSvc('base-bo')" style='cursor:pointer'><td><b>base-bo</b> <span class='mut'>&#128269;</span></td><td><span class='tag'>react</span></td><td>10</td><td><span class='mut'>—</span></td><td><span class='mut'>—</span></td></tr></tbody></table>
+  </div>
+
+  <h2>Flujos Kafka</h2>
+  <div class="card"><span class='empty'>—</span></div>
+
+  <h2>Llamadas REST cross-service</h2>
+  <div class="card"><span class='empty'>—</span></div>
+
+  <h2 class="">Gaps</h2>
+  <div class="card"><span class='empty'>Sin gaps detectados.</span></div>
+</section>
+<script>
+function flt(inp,tbl){var q=document.getElementById(inp).value.toLowerCase();
+  document.querySelectorAll('#'+tbl+' tbody tr').forEach(function(r){
+    r.style.display = r.innerText.toLowerCase().indexOf(q)>-1 ? '' : 'none';});}
+</script>
+<style>
+  .drawer{position:fixed;inset:0;display:none;z-index:60;}
+  .drawer.open{display:block;}
+  .drawer-bg{position:absolute;inset:0;background:rgba(20,20,20,.35);}
+  .drawer-body{position:absolute;right:0;top:0;height:100%;width:min(580px,94vw);background:#FFFFFF;
+    border-left:1px solid #ECECEC;padding:22px 24px;overflow:auto;font-family:'Inter',sans-serif;color:#141414;}
+  .drawer-head{display:flex;align-items:center;gap:10px;}
+  .drawer-head b{font-family:'Space Grotesk',sans-serif;font-size:18px;letter-spacing:-.02em;color:#141414;}
+  .drawer-head .x{margin-left:auto;background:#F4F5F4;border:1px solid #ECECEC;color:#3D3D3D;border-radius:9px;
+    padding:4px 10px;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:11px;}
+  .dv-resumen{color:#5F6F66;font-size:13px;margin:12px 0 6px;line-height:1.55;}
+  .dv-tags{margin:6px 0 14px;}
+  .tabs{display:flex;gap:4px;border-bottom:1px solid #ECECEC;margin-bottom:12px;flex-wrap:wrap;}
+  .tabb{background:none;border:none;color:#5F6F66;padding:8px 12px;cursor:pointer;border-bottom:2px solid transparent;
+    font-size:11px;font-family:'Space Grotesk',sans-serif;text-transform:uppercase;letter-spacing:.1em;}
+  .tabb.active{color:#141414;border-bottom-color:#2FD478;}
+  .tabc.hidden{display:none;}
+  .tabc h4{margin:14px 0 6px;font-size:10.5px;color:#5F6F66;text-transform:uppercase;letter-spacing:.14em;
+    font-family:'Space Grotesk',sans-serif;}
+  .tabc ul{margin:0;padding-left:18px;font-size:13px;} .tabc li{margin:3px 0;}
+  .tabc code{font-family:'JetBrains Mono',monospace;background:#F4F5F4;padding:1px 5px;border-radius:5px;}
+  .pill{display:inline-block;font-size:11px;padding:1px 9px;border-radius:20px;background:#D7FCE1;color:#1A6B3F;
+    margin:1px;font-family:'JetBrains Mono',monospace;}
+  .mut{color:#C2C2C2;font-size:11px;}
+  .hint{color:#5F6F66;font-style:italic;font-size:12px;}
+</style>
+<div id="drawer" class="drawer">
+  <div class="drawer-bg" onclick="closeSvc()"></div>
+  <div class="drawer-body">
+    <div class="drawer-head"><b id="dv-title"></b><span id="dv-type" class="pill"></span>
+      <button class="x" onclick="closeSvc()">esc ✕</button></div>
+    <div id="dv-resumen" class="dv-resumen"></div>
+    <div id="dv-tags" class="dv-tags"></div>
+    <div class="tabs">
+      <button class="tabb active" onclick="dvtab(event,'t-conn')">Conexiones</button>
+      <button class="tabb" onclick="dvtab(event,'t-ep')">Endpoints</button>
+      <button class="tabb" onclick="dvtab(event,'t-docs')">Documentos</button>
+      <button class="tabb" onclick="dvtab(event,'t-glo')">Glosario</button>
+    </div>
+    <div id="t-conn" class="tabc"></div>
+    <div id="t-ep" class="tabc hidden"></div>
+    <div id="t-docs" class="tabc hidden"></div>
+    <div id="t-glo" class="tabc hidden"></div>
+  </div>
+</div>
+<script>
+const SVC = {"base-api": {"resumen": "", "tags": [], "endpoints": [{"method": "POST", "path": "/base-api/api/v1/examples", "relation": "exposes"}, {"method": "GET", "path": "/base-api/api/v1/examples", "relation": "exposes"}, {"method": "GET", "path": "/base-api/api/v1/examples/dni/{dni}", "relation": "exposes"}], "calls_out": [], "calls_in": [], "produces": [], "consumes": [], "docs": [], "glossary": [], "blast": []}, "base-bo": {"resumen": "", "tags": [], "endpoints": [{"method": "POST", "path": "/login", "relation": "calls"}, {"method": "POST", "path": "/refresh", "relation": "calls"}, {"method": "POST", "path": "/logout", "relation": "calls"}, {"method": "GET", "path": "/:param", "relation": "calls"}, {"method": "PUT", "path": "/:param", "relation": "calls"}, {"method": "DELETE", "path": "/:param", "relation": "calls"}, {"method": "POST", "path": "/auth/refresh", "relation": "calls"}, {"method": "GET", "path": "/examples", "relation": "calls"}, {"method": "POST", "path": "/examples", "relation": "calls"}, {"method": "DELETE", "path": "/examples/:id", "relation": "calls"}], "calls_out": [], "calls_in": [], "produces": [], "consumes": [], "docs": [], "glossary": [], "blast": []}};
+function _e(s){return (s==null?'':String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function _sec(title,items){if(!items||!items.length)return '';return '<h4>'+_e(title)+'</h4><ul>'+items.map(function(i){return '<li>'+i+'</li>';}).join('')+'</ul>';}
+function dvtab(e,id){document.querySelectorAll('.tabc').forEach(function(x){x.classList.add('hidden');});
+  document.getElementById(id).classList.remove('hidden');
+  document.querySelectorAll('.tabb').forEach(function(b){b.classList.remove('active');});e.target.classList.add('active');}
+function closeSvc(){document.getElementById('drawer').classList.remove('open');document.querySelectorAll('.gn rect').forEach(function(r){if(r.getAttribute('width')!='5'){r.setAttribute('stroke','#E2E2E2');r.setAttribute('stroke-width','1.4');}});}
+function openSvc(id){
+  var d=SVC[id]; if(!d) return;
+  document.getElementById('dv-title').textContent=id;
+  document.getElementById('dv-type').textContent=(d.tags&&d.tags[0])||'';
+  document.getElementById('dv-resumen').textContent=d.resumen||'(sin resumen — corré enriquecer-contexto)';
+  document.getElementById('dv-tags').innerHTML=(d.tags||[]).map(function(t){return '<span class=pill>'+_e(t)+'</span>';}).join(' ');
+  var c='';
+  c+=_sec('Llama a ('+d.calls_out.length+')', d.calls_out.map(function(x){return _e(x.to)+' <span class=mut>'+_e(x.ep)+'</span>';}));
+  c+=_sec('Lo llaman ('+d.calls_in.length+')', d.calls_in.map(function(x){return _e(x.from)+' <span class=mut>'+_e(x.ep)+'</span>';}));
+  c+=_sec('Produce topics ('+d.produces.length+')', d.produces.map(_e));
+  c+=_sec('Consume topics ('+d.consumes.length+')', d.consumes.map(_e));
+  c+=_sec('Blast radius — se verían afectados ('+(d.blast||[]).length+')', (d.blast||[]).map(function(x){return '<b style="color:#B7791F">'+_e(x)+'</b>';}));
+  document.getElementById('t-conn').innerHTML=c||'<span class=hint>sin conexiones detectadas</span>';
+  var ep=d.endpoints.map(function(e){return '<li><code>'+_e(e.method)+' '+_e(e.path)+'</code> <span class=pill>'+_e(e.relation)+'</span></li>';}).join('');
+  document.getElementById('t-ep').innerHTML= ep? '<ul>'+ep+'</ul>':'<span class=hint>sin endpoints</span>';
+  var dv=d.docs.map(function(x){return '<li><b>'+_e(x.title)+'</b> <span class=mut>'+_e(x.rel_path)+'</span></li>';}).join('');
+  document.getElementById('t-docs').innerHTML= dv? '<ul>'+dv+'</ul>':'<span class=hint>sin documentos vinculados (importalos con la skill <code>importar</code>)</span>';
+  var gl=d.glossary.map(function(x){return '<li><b>'+_e(x.term)+'</b>: '+_e(x.definition)+'</li>';}).join('');
+  document.getElementById('t-glo').innerHTML= gl? '<ul>'+gl+'</ul>':'<span class=hint>sin glosario para este servicio (skill <code>glosario</code>)</span>';
+  document.querySelectorAll('.tabc').forEach(function(x){x.classList.add('hidden');});
+  document.getElementById('t-conn').classList.remove('hidden');
+  var bs=document.querySelectorAll('.tabb'); bs.forEach(function(b,i){b.classList.toggle('active', i===0);});
+  document.querySelectorAll('.gn').forEach(function(g){var r=g.querySelector('rect'); if(r){r.setAttribute('stroke','#E2E2E2'); r.setAttribute('stroke-width','1.4');}});
+  (d.blast||[]).forEach(function(sid){var g=document.querySelector('.gn[data-sid="'+sid+'"]'); if(g){var r=g.querySelector('rect'); if(r){r.setAttribute('stroke','#B7791F'); r.setAttribute('stroke-width','2.4');}}});
+  var _sel=document.querySelector('.gn[data-sid="'+id+'"]'); if(_sel){var _r=_sel.querySelector('rect'); if(_r){_r.setAttribute('stroke','#2FD478'); _r.setAttribute('stroke-width','2.6');}}
+  document.getElementById('drawer').classList.add('open');
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSvc();});
+</script>
+</body></html>

@@ -1,0 +1,12 @@
+%% Soft delete: @SQLDelete convierte el DELETE en UPDATE deleted=true; @SQLRestriction lo oculta
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+flowchart TB
+    DEL[DELETE /products/2] -->|@SQLDelete| UPD[UPDATE products SET deleted=true WHERE id=2]
+    UPD --> DB[(products: la fila sigue viva)]
+    Q1[GET /products] -->|@SQLRestriction deleted=false| DB
+    DB -->|solo activos| R1[No incluye el 2]
+    Q2[GET /products/all-including-deleted] -->|SQL nativo sin filtro| DB
+    DB -->|todas las filas| R2[Muestra el 2 con deleted=true]
+    classDef c fill:#0F2A3F,stroke:#14B8A6,color:#fff;
+    class DB,UPD c;

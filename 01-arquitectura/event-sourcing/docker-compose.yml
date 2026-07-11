@@ -1,0 +1,15 @@
+# Levanta la API demo de event sourcing.
+#   docker compose up --build
+# 1) abrir cuenta:   curl -X POST localhost:8080/api/v1/accounts -H 'Content-Type: application/json' -d '{"owner":"Maxi"}'
+# 2) depositar:      curl -X POST localhost:8080/api/v1/accounts/{id}/deposit -H 'Content-Type: application/json' -d '{"amountCents":50000}'
+# 3) estado (replay):curl localhost:8080/api/v1/accounts/{id}
+# 4) log de eventos: curl localhost:8080/api/v1/accounts/{id}/events
+# 5) time-travel:    curl "localhost:8080/api/v1/accounts/{id}?at=2"
+services:
+  event-sourcing-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: event-sourcing-demo
+    ports:
+      - "8080:8080"

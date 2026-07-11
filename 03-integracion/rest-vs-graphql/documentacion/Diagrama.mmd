@@ -1,0 +1,19 @@
+%% REST (forma fija) vs GraphQL-style (selección de campos) sobre el mismo dominio
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+flowchart LR
+    subgraph Cliente
+      C1[Solo quiero id + name]
+    end
+    subgraph REST
+      R[/rest/products/] -->|producto COMPLETO| OF[Over-fetching: llega todo]
+    end
+    subgraph GraphQL-style
+      G[/graphql-lite?fields=id,name/] -->|solo campos pedidos| OK[Sin over/under-fetching]
+    end
+    C1 --> R
+    C1 --> G
+    DATA[(Catalog: Product + reviews)] --- R
+    DATA --- G
+    classDef c fill:#0F2A3F,stroke:#14B8A6,color:#fff;
+    class R,G,DATA,OK,OF c;

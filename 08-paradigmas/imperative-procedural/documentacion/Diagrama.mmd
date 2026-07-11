@@ -1,0 +1,19 @@
+%% Imperativo/procedural: total del carrito calculado paso a paso, mutando estado
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+flowchart TD
+    START[Inicio - acc = 0] --> LOOP{Quedan items?}
+    LOOP -->|si| ACC[acc += precio x cantidad] --> LOOP
+    LOOP -->|no| SUB[subtotal = acc]
+    SUB --> VIP{vip?}
+    VIP -->|si| DESC[discount = subtotal x 0.10]
+    VIP -->|no| NODESC[discount = 0]
+    DESC --> NETO[afterDiscount = subtotal - discount]
+    NODESC --> NETO
+    NETO --> ENV{afterDiscount >= 1000?}
+    ENV -->|si| FREE[shipping = 0]
+    ENV -->|no| PAGO[shipping = 50]
+    FREE --> TOTAL[total = afterDiscount + shipping]
+    PAGO --> TOTAL
+    classDef c fill:#0F2A3F,stroke:#14B8A6,color:#fff;
+    class START,SUB,NETO,TOTAL c;

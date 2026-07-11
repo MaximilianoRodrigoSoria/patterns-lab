@@ -1,0 +1,11 @@
+{
+  "info": {
+    "name": "gRPC (conceptual) demo",
+    "description": "Unary y server-streaming vía fachada REST. Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256 - https://www.linkedin.com/in/soriamaximilianorodrigo/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    { "name": "GetOrder (unary)", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/grpc/order/ORD-1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["grpc","order","ORD-1"] } } },
+    { "name": "ListOrders (server streaming)", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/grpc/orders?customer=Maxi", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["grpc","orders"], "query": [{ "key": "customer", "value": "Maxi" }] } } }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "info": {
+    "name": "Functional — carrito",
+    "description": "Total del carrito con funciones puras, streams y composicion. Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256 - https://www.linkedin.com/in/soriamaximilianorodrigo/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    { "name": "Total (no VIP)", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/total?vip=false", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["total"], "query": [{ "key": "vip", "value": "false" }] } } },
+    { "name": "Total (VIP)", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/total?vip=true", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["total"], "query": [{ "key": "vip", "value": "true" }] } } },
+    { "name": "Pipeline (VIP)", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/pipeline?vip=true", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["pipeline"], "query": [{ "key": "vip", "value": "true" }] } } }
+  ]
+}

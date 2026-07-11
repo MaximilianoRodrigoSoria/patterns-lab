@@ -1,0 +1,25 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: aop-retry-demo
+
+# ---------------------------------------------------------------------------
+# aop.retry: aspecto de reintentos declarativos (patron AOP).
+# El aspecto @Around reintenta la ejecucion de los metodos anotados con
+# @Retryable ante una excepcion, con un pequeno backoff entre intentos.
+# ---------------------------------------------------------------------------
+aop:
+  retry:
+    enabled: true    # si es false, el aspecto ni se registra (ConditionalOnProperty)
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    com.ar.laboratory.aopretry: INFO

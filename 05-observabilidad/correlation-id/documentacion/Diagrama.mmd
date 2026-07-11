@@ -1,0 +1,25 @@
+%% Propagacion del correlation-id de punta a punta
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+sequenceDiagram
+    autonumber
+    participant Cliente
+    participant Filter as CorrelationIdFilter
+    participant Order as OrderController
+    participant RC as RestClient (interceptor)
+    participant Inv as InventoryController (downstream)
+
+    Cliente->>Filter: POST /api/v1/orders (X-Correlation-Id?)
+    Note over Filter: id = header o UUID nuevo<br/>MDC.put(correlationId, id)<br/>response header = id
+    Filter->>Order: doFilter
+    Order-->>Order: log "Creando pedido" [id]
+    Order->>RC: GET /internal/inventory
+    Note over RC: lee MDC y agrega<br/>X-Correlation-Id = id
+    RC->>Inv: GET /internal/inventory (X-Correlation-Id: id)
+    Note over Inv: su filtro repone el MISMO id en el MDC
+    Inv-->>Inv: log "Consultando stock" [id]
+    Inv-->>Order: 200 {available:7}
+    Order-->>Order: log "Pedido creado" [id]
+    Order-->>Filter: 200 CREATED
+    Note over Filter: finally: MDC.remove(correlationId)
+    Filter-->>Cliente: 200 (header X-Correlation-Id: id)

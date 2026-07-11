@@ -1,0 +1,13 @@
+{
+  "info": {
+    "name": "Fallback demo",
+    "description": "Degradación en niveles: personalized -> cache -> static. Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256 - https://www.linkedin.com/in/soriamaximilianorodrigo/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    { "name": "Recomendar (personalized)", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/recommendations?user=maxi", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["recommendations"], "query": [{ "key": "user", "value": "maxi" }] } } },
+    { "name": "Romper primaria", "request": { "method": "POST", "header": [], "url": { "raw": "http://localhost:8080/primary/down?value=true", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["primary","down"], "query": [{ "key": "value", "value": "true" }] } } },
+    { "name": "Recomendar (cache)", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/recommendations?user=maxi", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["recommendations"], "query": [{ "key": "user", "value": "maxi" }] } } },
+    { "name": "Recomendar nuevo (static)", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/recommendations?user=nuevo", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["recommendations"], "query": [{ "key": "user", "value": "nuevo" }] } } }
+  ]
+}

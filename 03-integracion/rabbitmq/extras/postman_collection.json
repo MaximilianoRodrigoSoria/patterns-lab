@@ -1,0 +1,13 @@
+{
+  "info": {
+    "name": "RabbitMQ (conceptos) demo",
+    "description": "Exchange, binding, routing key y queues. Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256 - https://www.linkedin.com/in/soriamaximilianorodrigo/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    { "name": "Publicar order.created", "request": { "method": "POST", "header": [], "url": { "raw": "http://localhost:8080/publish?routingKey=order.created&msg=ORD-1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["publish"], "query": [{ "key": "routingKey", "value": "order.created" }, { "key": "msg", "value": "ORD-1" }] } } },
+    { "name": "Publicar order.cancelled", "request": { "method": "POST", "header": [], "url": { "raw": "http://localhost:8080/publish?routingKey=order.cancelled&msg=ORD-1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["publish"], "query": [{ "key": "routingKey", "value": "order.cancelled" }, { "key": "msg", "value": "ORD-1" }] } } },
+    { "name": "Ver colas", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/queues", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["queues"] } } },
+    { "name": "Consumir de billing", "request": { "method": "POST", "header": [], "url": { "raw": "http://localhost:8080/consume/billing", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["consume","billing"] } } }
+  ]
+}

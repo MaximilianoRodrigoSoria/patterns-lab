@@ -1,0 +1,15 @@
+# Levanta la demo de API Gateway (gateway + servicios internos en una sola app).
+#   docker compose up --build
+# Sin API key -> 401:
+#   curl -i localhost:8080/api/users/5
+# Con API key -> el gateway enruta al servicio users:
+#   curl -H "X-Api-Key: demo-key" localhost:8080/api/users/5
+#   curl -H "X-Api-Key: demo-key" "localhost:8080/api/orders?userId=5"
+services:
+  api-gateway-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: api-gateway-demo
+    ports:
+      - "8080:8080"

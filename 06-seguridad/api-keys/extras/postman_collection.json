@@ -1,0 +1,12 @@
+{
+  "info": {
+    "name": "API Keys demo",
+    "description": "Autenticación por API Key: header X-API-Key validado contra un store en memoria. Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256 - https://www.linkedin.com/in/soriamaximilianorodrigo/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    { "name": "Publico (sin auth)", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/public", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["public"] } } },
+    { "name": "Protegido sin key (401)", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/api/data", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "data"] } } },
+    { "name": "Protegido con key valida (200)", "request": { "method": "GET", "header": [{ "key": "X-API-Key", "value": "key-maxi-123" }], "url": { "raw": "http://localhost:8080/api/data", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "data"] } } }
+  ]
+}

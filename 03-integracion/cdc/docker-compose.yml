@@ -1,0 +1,14 @@
+# Levanta la demo de CDC (log de cambios simulado).
+#   docker compose up --build
+#   curl -X POST "localhost:8080/products/P1?name=Teclado&price=1500"   # INSERT
+#   curl -X PUT  "localhost:8080/products/P1?name=Teclado&price=1300"   # UPDATE
+#   curl -X DELETE localhost:8080/products/P1                            # DELETE
+#   curl "localhost:8080/cdc/changes?since=0"   # el flujo de cambios capturado
+services:
+  cdc-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: cdc-demo
+    ports:
+      - "8080:8080"

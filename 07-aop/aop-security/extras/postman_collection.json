@@ -1,0 +1,49 @@
+{
+  "info": {
+    "name": "AOP - security demo (@RequiresRole)",
+    "description": "Prueba el aspecto de control de acceso: endpoint publico + endpoint protegido con @RequiresRole('ADMIN'). El rol viaja en el header X-Role. Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256 - https://www.linkedin.com/in/soriamaximilianorodrigo/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Reports - publico (sin @RequiresRole) -> 200",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "http://localhost:8080/api/v1/reports", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api","v1","reports"] }
+      }
+    },
+    {
+      "name": "Admin settings - X-Role ADMIN -> 200",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "X-Role", "value": "ADMIN" }],
+        "url": { "raw": "http://localhost:8080/api/v1/admin/settings?key=theme&value=dark", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api","v1","admin","settings"], "query": [{ "key": "key", "value": "theme" }, { "key": "value", "value": "dark" }] }
+      }
+    },
+    {
+      "name": "Admin settings - X-Role USER -> 403",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "X-Role", "value": "USER" }],
+        "url": { "raw": "http://localhost:8080/api/v1/admin/settings", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api","v1","admin","settings"] }
+      }
+    },
+    {
+      "name": "Admin settings - sin rol -> 403",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": { "raw": "http://localhost:8080/api/v1/admin/settings", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api","v1","admin","settings"] }
+      }
+    },
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "http://localhost:8080/actuator/health", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["actuator","health"] }
+      }
+    }
+  ]
+}

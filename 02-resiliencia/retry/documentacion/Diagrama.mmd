@@ -1,0 +1,17 @@
+%% Retry: reintentos con espera hasta max-attempts, luego fallback
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+flowchart TD
+    A[fetch] --> B[intento 1]
+    B -->|falla transitoria| W1[espera 200ms]
+    W1 --> C[intento 2]
+    C -->|falla transitoria| W2[espera 200ms]
+    W2 --> D[intento 3]
+    D -->|OK| OK[respuesta]
+    D -->|falla| FB[fallback]
+    B -->|OK| OK
+    C -->|OK| OK
+    classDef ok fill:#E6F5F1,stroke:#0D9488,color:#0F2A3F;
+    classDef fb fill:#FFF7ED,stroke:#F59E0B,color:#7C4A03;
+    class OK ok;
+    class FB fb;

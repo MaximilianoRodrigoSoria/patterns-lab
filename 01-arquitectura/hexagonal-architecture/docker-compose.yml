@@ -1,0 +1,12 @@
+# Levanta la demo de arquitectura hexagonal.
+#   docker compose up --build
+#   curl -X POST localhost:8080/api/v1/tasks -H 'Content-Type: application/json' -d '{"title":"Estudiar hexagonal"}'
+#   curl localhost:8080/api/v1/tasks
+services:
+  hexagonal-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: hexagonal-demo
+    ports:
+      - "8080:8080"

@@ -1,0 +1,14 @@
+# Levanta la demo de Webhooks (emisor + receptor con firma HMAC).
+#   docker compose up --build
+#   curl -X POST "localhost:8080/emit?event=order.paid"   # firma y entrega al receptor (200)
+#   curl localhost:8080/received                           # el receptor aceptó (firma válida)
+#   # firma inválida -> 401:
+#   curl -X POST localhost:8080/receiver -H "X-Signature: sha256=falsa" -H "Content-Type: application/json" -d '{"event":"x"}'
+services:
+  webhooks-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: webhooks-demo
+    ports:
+      - "8080:8080"

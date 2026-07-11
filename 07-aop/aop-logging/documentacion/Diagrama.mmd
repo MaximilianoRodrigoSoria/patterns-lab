@@ -1,0 +1,27 @@
+%% Diagrama de secuencia del commonLogging (advice @Around)
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+sequenceDiagram
+    autonumber
+    participant Cliente
+    participant Proxy as Proxy Spring AOP
+    participant Aspecto as CommonLoggingAspect
+    participant Metodo as GreetingService (metodo real)
+    participant Log as Logger (async)
+
+    Cliente->>Proxy: greet("Maxi")
+    Proxy->>Aspecto: aroundAdvice(joinPoint)
+    Aspecto->>Log: evento REQUEST {method, arguments, tag}
+    Aspecto->>Metodo: joinPoint.proceed()
+
+    alt Ejecucion exitosa
+        Metodo-->>Aspecto: GreetingResponse
+        Aspecto->>Log: evento RESPONSE {response}
+        Aspecto-->>Proxy: GreetingResponse
+        Proxy-->>Cliente: 200 OK
+    else Lanza excepcion
+        Metodo-->>Aspecto: throw IllegalArgumentException
+        Aspecto->>Log: evento EXCEPTION {class, message, stackTrace}
+        Aspecto-->>Proxy: re-lanza la excepcion
+        Proxy-->>Cliente: 4xx / 5xx
+    end

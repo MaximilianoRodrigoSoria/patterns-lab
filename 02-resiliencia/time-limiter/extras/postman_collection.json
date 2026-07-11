@@ -1,0 +1,11 @@
+{
+  "info": {
+    "name": "Time Limiter demo",
+    "description": "Resilience4j @TimeLimiter (timeout 1s). Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256 - https://www.linkedin.com/in/soriamaximilianorodrigo/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    { "name": "Rápido (OK)", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/slow?ms=300", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["slow"], "query": [{ "key": "ms", "value": "300" }] } } },
+    { "name": "Lento (TIMEOUT)", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/slow?ms=1500", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["slow"], "query": [{ "key": "ms", "value": "1500" }] } } }
+  ]
+}

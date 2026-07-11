@@ -1,0 +1,20 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: health-checks-demo
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always          # muestra el detalle de cada indicator
+      probes:
+        enabled: true               # habilita liveness y readiness
+      group:
+        liveness:
+          include: livenessState
+        readiness:
+          include: readinessState,inventory   # el indicator custom entra en readiness

@@ -1,0 +1,12 @@
+# Paradigma funcional: total del carrito con funciones puras, streams (map/filter/reduce) y composición.
+#   docker compose up --build
+#   curl "localhost:8080/total?vip=true"     # total con streams + funciones compuestas
+#   curl "localhost:8080/pipeline?vip=true"  # muestra la composición de funciones
+services:
+  functional:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: functional
+    ports:
+      - "8080:8080"

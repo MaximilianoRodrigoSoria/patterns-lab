@@ -1,0 +1,31 @@
+%% Transactional Outbox: escritura atomica (order + outbox) y relay que publica
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+sequenceDiagram
+    autonumber
+    participant Cliente
+    participant Svc as OrderService
+    participant DB as Base (ORDERS + OUTBOX)
+    participant Relay as OutboxRelay (@Scheduled)
+    participant Broker as Broker (Kafka/Rabbit)
+    participant Cons as Consumidor
+
+    Note over Svc,DB: UNA transacción (atómica)
+    Cliente->>Svc: POST /orders
+    Svc->>DB: INSERT order + INSERT outbox(published=false)
+    DB-->>Svc: commit (ambos o ninguno)
+    Svc-->>Cliente: 202 { id }
+
+    loop cada 1s
+        Relay->>DB: SELECT outbox WHERE published=false
+        DB-->>Relay: mensajes pendientes
+        Relay->>Broker: publish(evento)
+        alt broker OK
+            Broker-->>Relay: ack
+            Relay->>DB: UPDATE outbox SET published=true
+            Broker->>Cons: entrega (at-least-once → idempotente)
+        else broker caído
+            Broker-->>Relay: error
+            Note over Relay,DB: no se marca → se reintenta el próximo ciclo
+        end
+    end

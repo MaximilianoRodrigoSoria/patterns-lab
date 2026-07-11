@@ -1,0 +1,16 @@
+# Levanta la demo REST vs GraphQL (mismo dominio, dos estilos de API).
+#   docker compose up --build
+#   # REST (forma fija):
+#   curl localhost:8080/rest/products
+#   curl localhost:8080/rest/products/P1
+#   # GraphQL-style (selección de campos, sin over/under-fetching):
+#   curl "localhost:8080/graphql-lite?fields=id,name"
+#   curl "localhost:8080/graphql-lite?fields=id,name,price,reviews.rating"
+services:
+  rest-vs-graphql-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: rest-vs-graphql-demo
+    ports:
+      - "8080:8080"

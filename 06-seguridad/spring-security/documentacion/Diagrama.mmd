@@ -1,0 +1,17 @@
+%% Spring Security: filter chain, Basic Auth y autorización por rol
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+flowchart TD
+    REQ[Request HTTP] --> CHAIN[SecurityFilterChain]
+    CHAIN --> BASIC[BasicAuthenticationFilter - extrae usuario y contraseña del header Authorization]
+    BASIC --> AM[AuthenticationManager]
+    AM --> UDS[UserDetailsService - InMemoryUserDetailsManager]
+    UDS --> PE[PasswordEncoder - BCrypt valida la contraseña]
+    PE -->|credenciales invalidas| U401[401 Unauthorized]
+    PE -->|credenciales validas| CTX[SecurityContext guarda el Authentication]
+    CTX --> AUTHZ[AuthorizationFilter - compara rol requerido por la ruta]
+    AUTHZ -->|permitAll: /public| CTRL[DemoController]
+    AUTHZ -->|rol insuficiente| F403[403 Forbidden]
+    AUTHZ -->|rol correcto: ROLE_USER o ROLE_ADMIN| CTRL
+    classDef c fill:#0F2A3F,stroke:#14B8A6,color:#fff;
+    class CHAIN,AM,UDS,CTX,AUTHZ c;

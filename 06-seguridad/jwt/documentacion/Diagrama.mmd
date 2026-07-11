@@ -1,0 +1,25 @@
+%% Emision y verificacion de JWT HS256 (firmado a mano)
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+flowchart TD
+    A[Cliente] -->|"POST /login {username, password}"| B[AuthController]
+    B --> C{UserStore.isValid?}
+    C -- No --> D["401 Credenciales invalidas"]
+    C -- Si --> E["JwtService.issue: header.payload firmado HMAC-SHA256"]
+    E --> F["200 token JWT HS256"]
+    F --> G["Cliente guarda el token"]
+    G -->|"GET /me  Authorization: Bearer token"| H[JwtAuthFilter]
+    H --> I{"Header Bearer presente?"}
+    I -- No --> J["401 Falta Authorization"]
+    I -- Si --> K["JwtService.verify: firma + exp"]
+    K --> L{"Firma valida y no expirado?"}
+    L -- No --> M["401 Token invalido o expirado"]
+    L -- Si --> N["Request.attribute user y role"]
+    N --> O[MeController]
+    O --> P["200 {user, role}"]
+
+    class A,G,F,P c
+    class B,H,O c
+    class E,K,N c
+    class D,J,M c
+    classDef c fill:#0F2A3F,stroke:#14B8A6,color:#fff;

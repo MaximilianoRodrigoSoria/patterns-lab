@@ -1,0 +1,13 @@
+%% Multi-tenancy por discriminador: X-Tenant-ID -> TenantContext -> queries filtran por tenant_id
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+flowchart TB
+    A[Request X-Tenant-ID: acme] --> FIL[TenantFilter]
+    B[Request X-Tenant-ID: globex] --> FIL
+    FIL -->|set ThreadLocal| CTX[TenantContext]
+    SVC[CustomerService] -->|require tenant| CTX
+    SVC -->|findByTenantId| DB[(customers - tenant_id compartida)]
+    DB -->|WHERE tenant_id = acme| RA[solo clientes de acme]
+    DB -->|WHERE tenant_id = globex| RB[solo clientes de globex]
+    classDef c fill:#0F2A3F,stroke:#14B8A6,color:#fff;
+    class DB,CTX c;

@@ -1,0 +1,16 @@
+# Levanta la API demo del aspecto de reintentos (@Retryable). Se construye desde backend/Dockerfile.
+#   docker compose up --build
+# Luego probar (el servicio falla las primeras 2 llamadas de cada operacion y luego responde):
+#   curl -X POST "http://localhost:8080/api/v1/payments/PING-1"   -> exito tras reintentos
+#   curl -X POST "http://localhost:8080/api/v1/payments/PING-1?failTimes=5"  -> agota intentos -> 500
+#   curl "http://localhost:8080/api/v1/retry-log"                 -> traza de intentos
+services:
+  aop-retry-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: aop-retry-demo
+    ports:
+      - "8080:8080"
+    environment:
+      AOP_RETRY_ENABLED: "true"

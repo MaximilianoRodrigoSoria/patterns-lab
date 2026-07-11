@@ -1,0 +1,29 @@
+{
+  "info": {
+    "name": "AOP - cache demo (@Cacheable)",
+    "description": "Prueba el aspecto de cache de metodos: 1a llamada MISS (tarda ~1.2s), 2a llamada HIT (instantanea, no ejecuta el metodo). Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256 - https://www.linkedin.com/in/soriamaximilianorodrigo/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Product 42 - 1a llamada (MISS ~1.2s)",
+      "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/api/v1/products/42", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api","v1","products","42"] } }
+    },
+    {
+      "name": "Product 42 - 2a llamada (HIT instantaneo)",
+      "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/api/v1/products/42", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api","v1","products","42"] } }
+    },
+    {
+      "name": "Product 99 - otra clave (MISS)",
+      "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/api/v1/products/99", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api","v1","products","99"] } }
+    },
+    {
+      "name": "Cache stats (hits/misses/entries)",
+      "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/api/v1/cache-stats", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api","v1","cache-stats"] } }
+    },
+    {
+      "name": "Health",
+      "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/actuator/health", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["actuator","health"] } }
+    }
+  ]
+}

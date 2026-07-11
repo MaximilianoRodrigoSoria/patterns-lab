@@ -1,0 +1,15 @@
+# Levanta la demo de Health Checks (Actuator + HealthIndicator custom + probes).
+#   docker compose up --build
+#   curl localhost:8080/inventory                     # endpoint de negocio
+#   curl localhost:8080/actuator/health               # salud global
+#   curl localhost:8080/actuator/health/liveness      # liveness probe
+#   curl localhost:8080/actuator/health/readiness     # readiness probe (incluye inventory)
+#   curl -X POST "localhost:8080/inventory/warehouse?reachable=false"  # degradar readiness
+services:
+  health-checks-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: health-checks-demo
+    ports:
+      - "8080:8080"

@@ -1,0 +1,18 @@
+# Levanta la API demo de Borrado Lógico (Hibernate @SQLDelete + @SQLRestriction, H2 embebido).
+#   docker compose up --build
+# 1) listar productos activos:
+#   curl localhost:8080/products
+# 2) borrar (lógico) el producto 2:
+#   curl -X DELETE localhost:8080/products/2
+# 3) ya no aparece en la lista normal:
+#   curl localhost:8080/products
+# 4) pero la fila sigue viva (SQL nativo, deleted=true):
+#   curl localhost:8080/products/all-including-deleted
+services:
+  soft-delete-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: soft-delete-demo
+    ports:
+      - "8080:8080"

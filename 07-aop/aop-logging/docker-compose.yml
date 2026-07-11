@@ -1,0 +1,21 @@
+# Levanta la API demo del commonLogging. La imagen se construye desde backend/Dockerfile.
+#   docker compose up --build
+# Luego probar:
+#   curl "http://localhost:8080/api/v1/greetings?name=Maxi"
+#   curl "http://localhost:8080/api/v1/greetings/boom"
+# y observar en la consola los eventos REQUEST / RESPONSE / EXCEPTION en JSON.
+services:
+  aop-logging-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: aop-logging-demo
+    ports:
+      - "8080:8080"
+    environment:
+      # Todo el commonLogging se controla por env vars, sin recompilar.
+      AOP_LOGGING_ENABLED: "true"
+      AOP_LOGGING_LOG_REQUEST: "true"
+      AOP_LOGGING_LOG_RESPONSE: "true"
+      AOP_LOGGING_LOG_EXCEPTION: "true"
+      AOP_LOGGING_MAX_LINES: "40"

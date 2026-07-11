@@ -1,0 +1,12 @@
+%% Circuit Breaker: transiciones de estado
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+stateDiagram-v2
+    [*] --> CLOSED
+    CLOSED --> OPEN: tasa de fallo >= umbral
+    OPEN --> HALF_OPEN: pasa wait-duration
+    HALF_OPEN --> CLOSED: las pruebas van bien
+    HALF_OPEN --> OPEN: las pruebas fallan
+    note right of CLOSED: llamadas pasan, se mide el fallo
+    note right of OPEN: fail-fast / fallback
+    note right of HALF_OPEN: deja pasar unas pocas de prueba

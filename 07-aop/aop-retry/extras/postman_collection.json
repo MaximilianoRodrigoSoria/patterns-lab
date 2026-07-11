@@ -1,0 +1,25 @@
+{
+  "info": {
+    "name": "AOP - retry demo (@Retryable)",
+    "description": "Prueba el aspecto de reintentos: el pago falla las primeras N veces y el @Around reintenta con backoff hasta maxAttempts=3. Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256 - https://www.linkedin.com/in/soriamaximilianorodrigo/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Pago falla 2 veces -> aprueba al 3er intento (200)",
+      "request": { "method": "POST", "header": [], "url": { "raw": "http://localhost:8080/api/v1/payments/PAY-1?failTimes=2", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api","v1","payments","PAY-1"], "query": [{ "key": "failTimes", "value": "2" }] } }
+    },
+    {
+      "name": "Pago falla 5 veces -> agota intentos (500)",
+      "request": { "method": "POST", "header": [], "url": { "raw": "http://localhost:8080/api/v1/payments/PAY-2?failTimes=5", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api","v1","payments","PAY-2"], "query": [{ "key": "failTimes", "value": "5" }] } }
+    },
+    {
+      "name": "Retry log (traza de intentos)",
+      "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/api/v1/retry-log", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api","v1","retry-log"] } }
+    },
+    {
+      "name": "Health",
+      "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/actuator/health", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["actuator","health"] } }
+    }
+  ]
+}

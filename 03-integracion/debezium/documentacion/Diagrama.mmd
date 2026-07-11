@@ -1,0 +1,13 @@
+%% Debezium: conector CDC que lee el log y produce eventos con envelope a Kafka
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+flowchart LR
+    DB[(Base - WAL/binlog)] --> DZ[Debezium connector - Kafka Connect]
+    DZ -->|snapshot op r| T[[Topic Kafka]]
+    DZ -->|stream op c/u/d + before/after| T
+    T --> C1[Consumidor: search]
+    T --> C2[Consumidor: warehouse]
+    classDef db fill:#0F2A3F,stroke:#14B8A6,color:#fff;
+    classDef c fill:#E6F5F1,stroke:#0D9488,color:#0F2A3F;
+    class DB,DZ db;
+    class T,C1,C2 c;

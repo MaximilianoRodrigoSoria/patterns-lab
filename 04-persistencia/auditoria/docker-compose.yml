@@ -1,0 +1,16 @@
+# Levanta la API demo de Auditoría automática (JPA Auditing, H2 embebido).
+#   docker compose up --build
+# 1) crear un documento como usuario "maxi" (X-User):
+#   curl -X POST localhost:8080/documents -H 'Content-Type: application/json' -H 'X-User: maxi' -d '{"title":"Acta","content":"v1"}'
+# 2) actualizarlo como usuario "ana" (mirá cómo cambian updatedBy/updatedAt y se conservan los de creación):
+#   curl -X PUT localhost:8080/documents/1 -H 'Content-Type: application/json' -H 'X-User: ana' -d '{"title":"Acta","content":"v2"}'
+# 3) sin header X-User -> createdBy/updatedBy caen a "system":
+#   curl -X POST localhost:8080/documents -H 'Content-Type: application/json' -d '{"title":"Anon","content":"x"}'
+services:
+  auditoria-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: auditoria-demo
+    ports:
+      - "8080:8080"

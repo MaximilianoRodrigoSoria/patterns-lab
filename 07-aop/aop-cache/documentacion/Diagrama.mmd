@@ -1,0 +1,17 @@
+%% Flujo del aspecto de cache (@Cacheable, advice @Around)
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+flowchart TD
+    A["Cliente<br/>GET /products/42"] --> B["Proxy Spring AOP"]
+    B --> C{"Join point:<br/>metodo con @Cacheable"}
+    C --> D["@Around CachingAspect<br/>key = 'product::[42]'"]
+    D --> E{"key en ConcurrentHashMap?"}
+    E -- "SI (HIT)" --> F["return cache.get(key)<br/>NO ejecuta el metodo (~0 ms)<br/>hits++"]
+    E -- "NO (MISS)" --> G["proceed(): ejecuta el metodo real<br/>(~1200 ms de sleep)"]
+    G --> H["cache.put(key, result)<br/>misses++"]
+    H --> I["return result"]
+    F --> J["Respuesta (mismo computedAtMillis)"]
+    I --> J
+
+    classDef c fill:#0F2A3F,stroke:#14B8A6,color:#fff;
+    class A,B,C,D,E,F,G,H,I,J c;

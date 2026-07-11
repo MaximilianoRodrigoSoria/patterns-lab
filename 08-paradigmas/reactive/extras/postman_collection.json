@@ -1,0 +1,12 @@
+{
+  "info": {
+    "name": "Reactive (WebFlux + Reactor) demo",
+    "description": "Flux (stream y SSE) y Mono compuesto. Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256 - https://www.linkedin.com/in/soriamaximilianorodrigo/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    { "name": "Numbers (Flux JSON)", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/numbers?count=10", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["numbers"], "query": [{ "key": "count", "value": "10" }] } } },
+    { "name": "Numbers stream (SSE)", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "text/event-stream" }], "url": { "raw": "http://localhost:8080/numbers-stream?count=10", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["numbers-stream"], "query": [{ "key": "count", "value": "10" }] } } },
+    { "name": "Compute (Mono zip)", "request": { "method": "GET", "header": [], "url": { "raw": "http://localhost:8080/compute?a=3&b=4", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["compute"], "query": [{ "key": "a", "value": "3" }, { "key": "b", "value": "4" }] } } }
+  ]
+}

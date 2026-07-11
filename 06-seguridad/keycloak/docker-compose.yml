@@ -1,0 +1,28 @@
+# Demo de Keycloak como Identity Provider + Spring como Resource Server.
+# Levantar: docker compose up --build   (Keycloak en :8081, backend en :8080)
+# 1) Entrar a http://localhost:8081 (admin/admin) y crear el realm 'patterns-lab',
+#    un client 'demo' (public, Direct Access Grants ON) y un usuario con rol 'USER'.
+# 2) Obtener token: curl -X POST http://localhost:8081/realms/patterns-lab/protocol/openid-connect/token \
+#      -d 'client_id=demo' -d 'username=<u>' -d 'password=<p>' -d 'grant_type=password'
+# 3) curl localhost:8080/api/private -H "Authorization: Bearer <token>"
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:25.0
+    container_name: keycloak
+    command: start-dev
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+    ports:
+      - "8081:8080"
+  keycloak-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: keycloak-demo
+    depends_on:
+      - keycloak
+    environment:
+      KEYCLOAK_ISSUER_URI: http://keycloak:8080/realms/patterns-lab
+    ports:
+      - "8080:8080"

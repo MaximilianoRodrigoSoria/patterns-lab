@@ -1,0 +1,31 @@
+// Contrato gRPC (contract-first). En un proyecto real, protoc genera el stub del servidor y del
+// cliente a partir de este archivo. Acá lo dejamos como la fuente de verdad del contrato.
+// Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+
+syntax = "proto3";
+
+package laboratory.orders.v1;
+option java_package = "com.ar.laboratory.grpc.gen";
+
+service OrderService {
+  // Unary: 1 request -> 1 response
+  rpc GetOrder (GetOrderRequest) returns (Order);
+
+  // Server streaming: 1 request -> N responses (un stream de órdenes)
+  rpc ListOrders (ListOrdersRequest) returns (stream Order);
+}
+
+message GetOrderRequest {
+  string id = 1;
+}
+
+message ListOrdersRequest {
+  string customer = 1;
+}
+
+message Order {
+  string id = 1;
+  string customer = 2;
+  int64 amount_cents = 3;
+  string status = 4;
+}

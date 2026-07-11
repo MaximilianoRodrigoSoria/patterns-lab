@@ -1,0 +1,27 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: aop-security-demo
+
+# ---------------------------------------------------------------------------
+# aop.security: aspecto de control de acceso declarativo (patron AOP).
+# El rol actual se resuelve por el header "X-Role" (simulacion de un token/JWT)
+# y se guarda en un ThreadLocal por request. El aspecto lo compara contra el
+# rol exigido por @RequiresRole y corta con 403 si no coincide.
+# ---------------------------------------------------------------------------
+aop:
+  security:
+    enabled: true          # si es false, el aspecto ni se registra (ConditionalOnProperty)
+    default-role: GUEST    # rol asumido cuando el request no trae header X-Role
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    com.ar.laboratory.aopsecurity: INFO

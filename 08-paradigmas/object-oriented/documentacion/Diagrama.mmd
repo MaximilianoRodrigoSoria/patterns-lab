@@ -1,0 +1,11 @@
+%% POO: Cart usa Item y una jerarquia Discount de forma polimorfica
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+flowchart TD
+    CART[Cart - encapsula items y descuentos] --> ITEM[Item - lineTotal]
+    CART --> DISC[interface Discount - amountOn]
+    DISC --> PCT[PercentageDiscount]
+    DISC --> FIX[FixedDiscount]
+    CART -->|subtotal - descuentos + envio| TOTAL[total polimorfico]
+    classDef c fill:#0F2A3F,stroke:#14B8A6,color:#fff;
+    class CART,DISC,TOTAL c;

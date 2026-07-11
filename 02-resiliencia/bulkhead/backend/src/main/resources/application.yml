@@ -1,0 +1,19 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: bulkhead-demo
+
+# Bulkhead "pool": máximo 2 llamadas concurrentes; si está lleno, no espera (rechaza).
+resilience4j:
+  bulkhead:
+    instances:
+      pool:
+        max-concurrent-calls: 2
+        max-wait-duration: 0
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,bulkheads

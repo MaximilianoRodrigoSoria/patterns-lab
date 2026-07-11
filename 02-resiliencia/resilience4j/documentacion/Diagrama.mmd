@@ -1,0 +1,15 @@
+%% Resilience4j: patrones apilados sobre una misma llamada
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+flowchart LR
+    C[Cliente] --> R[Retry - externo]
+    R --> CB[Circuit Breaker - interno]
+    CB --> M[client.greet]
+    M -->|OK| OK[respuesta]
+    M -->|falla| CB
+    CB -->|reintentos agotados| FB[fallback degradado]
+    note1["orden de aspectos:<br/>Retry &gt; CircuitBreaker &gt; RateLimiter &gt; TimeLimiter &gt; Bulkhead"]
+    classDef ok fill:#E6F5F1,stroke:#0D9488,color:#0F2A3F;
+    classDef fb fill:#FFF7ED,stroke:#F59E0B,color:#7C4A03;
+    class OK ok;
+    class FB fb;

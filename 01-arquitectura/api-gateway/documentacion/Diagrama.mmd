@@ -1,0 +1,24 @@
+%% API Gateway: entrada unica, auth de borde y enrutamiento a servicios internos
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+flowchart LR
+    Cli[Cliente]
+    subgraph GW[API Gateway :8080]
+        F[ApiKeyFilter - valida X-Api-Key]
+        RT[RouteTable - reescribe el path]
+        PX[GatewayController - proxy]
+    end
+    U[Servicio users - interno]
+    O[Servicio orders - interno]
+
+    Cli -->|X-Api-Key| F
+    F -->|ok| RT
+    F -->|falta/invalida| X401[401 Unauthorized]
+    RT --> PX
+    PX -->|/api/users/5| U
+    PX -->|/api/orders| O
+
+    classDef gw fill:#0F2A3F,stroke:#14B8A6,color:#fff;
+    classDef svc fill:#E6F5F1,stroke:#0D9488,color:#0F2A3F;
+    class F,RT,PX gw;
+    class U,O svc;

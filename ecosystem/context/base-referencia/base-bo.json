@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "ecosystem": "base-referencia",
+  "service": {
+    "id": "base-bo",
+    "name": "base-bo",
+    "type": "react",
+    "repo_path": "/sessions/adoring-practical-mayer/mnt/clases-presentaciones/base-bo",
+    "scanned_at": "2026-07-04T13:25:27.694014+00:00",
+    "endpoints": [
+      {
+        "path": "/login",
+        "method": "POST",
+        "relation": "calls"
+      },
+      {
+        "path": "/refresh",
+        "method": "POST",
+        "relation": "calls"
+      },
+      {
+        "path": "/logout",
+        "method": "POST",
+        "relation": "calls"
+      },
+      {
+        "path": "/:param",
+        "method": "GET",
+        "relation": "calls"
+      },
+      {
+        "path": "/:param",
+        "method": "PUT",
+        "relation": "calls"
+      },
+      {
+        "path": "/:param",
+        "method": "DELETE",
+        "relation": "calls"
+      },
+      {
+        "path": "/auth/refresh",
+        "method": "POST",
+        "relation": "calls"
+      },
+      {
+        "path": "/examples",
+        "method": "GET",
+        "relation": "calls"
+      },
+      {
+        "path": "/examples",
+        "method": "POST",
+        "relation": "calls"
+      },
+      {
+        "path": "/examples/:id",
+        "method": "DELETE",
+        "relation": "calls"
+      }
+    ],
+    "entities": [],
+    "dtos": [
+      {
+        "name": "LoginRequest",
+        "references": []
+      },
+      {
+        "name": "LoginResponse",
+        "references": []
+      },
+      {
+        "name": "loginSchema",
+        "references": []
+      },
+      {
+        "name": "CreateExampleRequest",
+        "references": []
+      },
+      {
+        "name": "UpdateExampleRequest",
+        "references": []
+      },
+      {
+        "name": "createExampleSchema",
+        "references": []
+      },
+      {
+        "name": "PageResponse",
+        "references": []
+      },
+      {
+        "name": "profileSchema",
+        "references": []
+      },
+      {
+        "name": "brandingSchema",
+        "references": []
+      },
+      {
+        "name": "envSchema",
+        "references": []
+      }
+    ],
+    "components": [],
+    "topics_produced": [],
+    "topics_consumed": [],
+    "resumen": null,
+    "enrichment": {}
+  }
+}

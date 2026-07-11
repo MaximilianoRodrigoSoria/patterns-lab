@@ -1,0 +1,12 @@
+%% Time Limiter: techo de espera; si excede, se cancela y va al fallback
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+flowchart TD
+    A[call ms] --> B{responde en < 1s?}
+    B -->|si| OK[OK en ms]
+    B -->|no, pasa 1s| C[cancelar tarea]
+    C --> FB[fallback TIMEOUT]
+    classDef ok fill:#E6F5F1,stroke:#0D9488,color:#0F2A3F;
+    classDef fb fill:#FFF7ED,stroke:#F59E0B,color:#7C4A03;
+    class OK ok;
+    class FB fb;

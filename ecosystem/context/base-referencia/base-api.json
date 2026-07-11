@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "ecosystem": "base-referencia",
+  "service": {
+    "id": "base-api",
+    "name": "base-api",
+    "type": "spring-boot",
+    "repo_path": "/sessions/adoring-practical-mayer/mnt/clases-presentaciones/base-api",
+    "scanned_at": "2026-07-04T13:25:16.048719+00:00",
+    "endpoints": [
+      {
+        "path": "/base-api/api/v1/examples",
+        "method": "POST",
+        "relation": "exposes"
+      },
+      {
+        "path": "/base-api/api/v1/examples",
+        "method": "GET",
+        "relation": "exposes"
+      },
+      {
+        "path": "/base-api/api/v1/examples/dni/{dni}",
+        "method": "GET",
+        "relation": "exposes"
+      }
+    ],
+    "entities": [],
+    "dtos": [
+      {
+        "name": "CreateExampleRequest",
+        "references": []
+      },
+      {
+        "name": "ExampleResponse",
+        "references": []
+      },
+      {
+        "name": "ErrorResponse",
+        "references": []
+      },
+      {
+        "name": "BadRequestException",
+        "references": []
+      },
+      {
+        "name": "PageResponse",
+        "references": []
+      }
+    ],
+    "components": [
+      {
+        "name": "ExampleConfig",
+        "role": "config",
+        "depends_on": [],
+        "accesses": [],
+        "exposes": []
+      },
+      {
+        "name": "ExampleRepositoryHealthIndicator",
+        "role": "component",
+        "depends_on": [
+          "ExampleJpaRepository"
+        ],
+        "accesses": [],
+        "exposes": []
+      },
+      {
+        "name": "ExampleController",
+        "role": "controller",
+        "depends_on": [
+          "ExampleDtoMapper"
+        ],
+        "accesses": [],
+        "exposes": [
+          "/base-api/api/v1/examples",
+          "/base-api/api/v1/examples",
+          "/base-api/api/v1/examples/dni/{dni}"
+        ]
+      },
+      {
+        "name": "ExampleDtoMapper",
+        "role": "mapper",
+        "depends_on": [],
+        "accesses": [],
+        "exposes": []
+      },
+      {
+        "name": "ExamplePersistenceAdapter",
+        "role": "component",
+        "depends_on": [
+          "ExampleEntityMapper",
+          "ExampleJpaRepository"
+        ],
+        "accesses": [],
+        "exposes": []
+      },
+      {
+        "name": "ExampleEntityMapper",
+        "role": "mapper",
+        "depends_on": [],
+        "accesses": [],
+        "exposes": []
+      },
+      {
+        "name": "ExampleJpaRepository",
+        "role": "repository",
+        "depends_on": [],
+        "accesses": [],
+        "exposes": []
+      },
+      {
+        "name": "CacheLoggingAspect",
+        "role": "component",
+        "depends_on": [],
+        "accesses": [],
+        "exposes": []
+      },
+      {
+        "name": "AsyncConfig",
+        "role": "config",
+        "depends_on": [],
+        "accesses": [],
+        "exposes": []
+      },
+      {
+        "name": "CacheConfig",
+        "role": "config",
+        "depends_on": [],
+        "accesses": [],
+        "exposes": []
+      },
+      {
+        "name": "OpenApiConfig",
+        "role": "config",
+        "depends_on": [],
+        "accesses": [],
+        "exposes": []
+      },
+      {
+        "name": "WebConfig",
+        "role": "config",
+        "depends_on": [],
+        "accesses": [],
+        "exposes": []
+      },
+      {
+        "name": "LoggingFilter",
+        "role": "component",
+        "depends_on": [],
+        "accesses": [],
+        "exposes": []
+      },
+      {
+        "name": "MdcFilter",
+        "role": "component",
+        "depends_on": [],
+        "accesses": [],
+        "exposes": []
+      },
+      {
+        "name": "UseCaseMetricsAspect",
+        "role": "component",
+        "depends_on": [],
+        "accesses": [],
+        "exposes": []
+      },
+      {
+        "name": "SecurityConfig",
+        "role": "config",
+        "depends_on": [],
+        "accesses": [],
+        "exposes": []
+      },
+      {
+        "name": "SecurityDisabledConfig",
+        "role": "config",
+        "depends_on": [],
+        "accesses": [],
+        "exposes": []
+      },
+      {
+        "name": "JsonHandler",
+        "role": "component",
+        "depends_on": [],
+        "accesses": [],
+        "exposes": []
+      }
+    ],
+    "topics_produced": [],
+    "topics_consumed": [],
+    "resumen": null,
+    "enrichment": {}
+  }
+}

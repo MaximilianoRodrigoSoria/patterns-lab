@@ -1,0 +1,14 @@
+# Levanta la demo de Fallback (degradación en niveles).
+#   docker compose up --build
+#   curl "localhost:8080/recommendations?user=maxi"   # source: personalized (y cachea)
+#   curl -X POST "localhost:8080/primary/down?value=true"
+#   curl "localhost:8080/recommendations?user=maxi"   # source: cache
+#   curl "localhost:8080/recommendations?user=nuevo"  # source: static
+services:
+  fallback-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: fallback-demo
+    ports:
+      - "8080:8080"

@@ -1,0 +1,48 @@
+{
+  "info": {
+    "name": "Saga (orquestada) demo",
+    "description": "Saga de creación de pedido con compensaciones. Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256 - https://www.linkedin.com/in/soriamaximilianorodrigo/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Crear pedido - caso feliz (CONFIRMED)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"amount\": 1500,\n  \"items\": 3\n}" },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/orders",
+          "protocol": "http", "host": ["localhost"], "port": "8080",
+          "path": ["api", "v1", "orders"]
+        }
+      }
+    },
+    {
+      "name": "Fallo en inventory (REVERTED, compensa payment)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"amount\": 1500,\n  \"items\": 3,\n  \"failAt\": \"inventory\"\n}" },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/orders",
+          "protocol": "http", "host": ["localhost"], "port": "8080",
+          "path": ["api", "v1", "orders"]
+        }
+      }
+    },
+    {
+      "name": "Fallo en shipping (REVERTED, compensa inventory + payment)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"amount\": 1500,\n  \"items\": 3,\n  \"failAt\": \"shipping\"\n}" },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/orders",
+          "protocol": "http", "host": ["localhost"], "port": "8080",
+          "path": ["api", "v1", "orders"]
+        }
+      }
+    }
+  ]
+}

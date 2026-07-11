@@ -1,0 +1,19 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: time-limiter-demo
+
+# Time limiter "slow": corta la operación si tarda más de 1 segundo.
+resilience4j:
+  timelimiter:
+    instances:
+      slow:
+        timeout-duration: 1s
+        cancel-running-future: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

@@ -1,0 +1,52 @@
+{
+  "info": {
+    "name": "CQRS demo",
+    "description": "Comandos (escritura) y consultas (lectura) separados, con proyección por eventos. Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256 - https://www.linkedin.com/in/soriamaximilianorodrigo/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "COMANDO - crear producto",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Teclado mecanico\",\n  \"priceCents\": 1599900,\n  \"stock\": 10\n}" },
+        "url": { "raw": "http://localhost:8080/api/v1/commands/products", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api","v1","commands","products"] }
+      }
+    },
+    {
+      "name": "COMANDO - ajustar stock (delta)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"delta\": -3\n}" },
+        "url": { "raw": "http://localhost:8080/api/v1/commands/products/{{id}}/stock", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api","v1","commands","products","{{id}}","stock"] }
+      }
+    },
+    {
+      "name": "COMANDO - cambiar precio",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"newPriceCents\": 1399900\n}" },
+        "url": { "raw": "http://localhost:8080/api/v1/commands/products/{{id}}/price", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api","v1","commands","products","{{id}}","price"] }
+      }
+    },
+    {
+      "name": "CONSULTA - listar productos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "http://localhost:8080/api/v1/queries/products", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api","v1","queries","products"] }
+      }
+    },
+    {
+      "name": "CONSULTA - producto por id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "http://localhost:8080/api/v1/queries/products/{{id}}", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api","v1","queries","products","{{id}}"] }
+      }
+    }
+  ]
+}

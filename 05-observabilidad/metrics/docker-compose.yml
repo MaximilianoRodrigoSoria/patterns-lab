@@ -1,0 +1,12 @@
+# Levanta la demo de Metrics (Micrometer + Actuator Prometheus).
+#   docker compose up --build
+#   curl "localhost:8080/checkout"          # counter + timer + gauge sobre el endpoint
+#   curl localhost:8080/actuator/prometheus # métricas en formato Prometheus
+services:
+  metrics-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: metrics-demo
+    ports:
+      - "8080:8080"

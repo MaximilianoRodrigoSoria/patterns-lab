@@ -1,0 +1,15 @@
+%% Flujo del aspecto de metricas (@Timed, advice @Around)
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+flowchart TD
+    A["Cliente<br/>GET /fibonacci/30"] --> B["Proxy Spring AOP"]
+    B --> C{"Join point:<br/>metodo con @Timed"}
+    C --> D["@Around TimedAspect.measure()<br/>start = nanoTime()"]
+    D --> E["proceed(): ejecuta el metodo real"]
+    E --> F["finally: millis = (nanoTime - start)/1e6"]
+    F --> G["MetricsRegistry.record('fibonacci', millis)<br/>count++, total+=, max=maxObservado"]
+    G --> H["return resultado"]
+    I["Cliente<br/>GET /metrics-aop"] --> J["MetricsRegistry.snapshot()<br/>count / total / avg / max por metodo"]
+
+    classDef c fill:#0F2A3F,stroke:#14B8A6,color:#fff;
+    class A,B,C,D,E,F,G,H,I,J c;

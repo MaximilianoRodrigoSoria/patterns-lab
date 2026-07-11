@@ -1,0 +1,21 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: retry-demo
+
+# Retry "orders": hasta 3 intentos con 200ms de espera entre cada uno.
+resilience4j:
+  retry:
+    instances:
+      orders:
+        max-attempts: 3
+        wait-duration: 200ms
+        retry-exceptions:
+          - java.lang.IllegalStateException
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,retries

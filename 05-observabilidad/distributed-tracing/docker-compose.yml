@@ -1,0 +1,11 @@
+# Levanta la demo de Distributed Tracing (dos servicios en el mismo proceso).
+#   docker compose up --build
+#   curl localhost:8080/trace      # ServiceA llama a ServiceB propagando el traceId
+services:
+  distributed-tracing-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: distributed-tracing-demo
+    ports:
+      - "8080:8080"

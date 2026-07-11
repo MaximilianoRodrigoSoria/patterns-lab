@@ -1,0 +1,23 @@
+%% Strangler Fig: fachada que enruta por operacion a legacy o modern (migracion incremental)
+%% Autor: Maximiliano Rodrigo Soria - maximilianorodrigosoria@gmail.com - +54 9 11 2704-3256
+%% LinkedIn: https://www.linkedin.com/in/soriamaximilianorodrigo/
+flowchart LR
+    Cli[Cliente]
+    subgraph F[Strangler Facade]
+        R[MigrationRouter - destino por operacion]
+    end
+    L[Legacy]
+    M[Modern - nuevo]
+
+    Cli -->|/shop/price| R
+    Cli -->|/shop/catalog| R
+    R -->|price = modern| M
+    R -->|catalog = legacy| L
+    Admin[/admin/migrate/] -.corta operaciones.-> R
+
+    classDef f fill:#0F2A3F,stroke:#14B8A6,color:#fff;
+    classDef leg fill:#FDE7EC,stroke:#E11D48,color:#7F1D1D;
+    classDef mod fill:#E6F5F1,stroke:#0D9488,color:#0F2A3F;
+    class R f;
+    class L leg;
+    class M mod;
