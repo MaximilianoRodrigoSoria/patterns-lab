@@ -190,3 +190,17 @@ flowchart TB
     classDef c fill:#0F2A3F,stroke:#14B8A6,color:#fff;
     class DB,CTX c;
 ```
+
+
+---
+
+<!-- deck-preview -->
+## 🎞️ Presentación
+
+<p align="center">
+  <a href="documentacion/MULTI-TENANCY.pdf">
+    <img width="70%" src="documentacion/imagenes/deck-preview.png" alt="Deck (primera slide)">
+  </a>
+</p>
+
+> Deck completo (8 páginas) en [`MULTI-TENANCY.pdf`](documentacion/MULTI-TENANCY.pdf).

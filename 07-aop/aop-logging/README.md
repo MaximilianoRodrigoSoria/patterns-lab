@@ -239,3 +239,17 @@ sequenceDiagram
         Proxy-->>Cliente: 4xx / 5xx
     end
 ```
+
+
+---
+
+<!-- deck-preview -->
+## 🎞️ Presentación
+
+<p align="center">
+  <a href="documentacion/AOP.pdf">
+    <img width="70%" src="documentacion/imagenes/deck-preview.png" alt="Deck (primera slide)">
+  </a>
+</p>
+
+> Deck completo (8 páginas) en [`AOP.pdf`](documentacion/AOP.pdf).

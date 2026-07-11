@@ -1,0 +1,30 @@
+version: 2
+updates:
+  # Actualiza las GitHub Actions usadas por el workflow de CI.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "ci"
+    labels:
+      - "dependencies"
+
+  # Gradle: agrupa las actualizaciones de dependencias por categoría de módulos.
+  - package-ecosystem: "gradle"
+    directories:
+      - "/01-arquitectura/**"
+      - "/02-resiliencia/**"
+      - "/03-integracion/**"
+      - "/04-persistencia/**"
+      - "/05-observabilidad/**"
+      - "/06-seguridad/**"
+      - "/07-aop/**"
+      - "/08-paradigmas/**"
+    schedule:
+      interval: "monthly"
+    commit-message:
+      prefix: "build"
+    labels:
+      - "dependencies"
+    open-pull-requests-limit: 5

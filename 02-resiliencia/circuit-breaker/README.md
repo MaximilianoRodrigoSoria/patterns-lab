@@ -165,3 +165,17 @@ stateDiagram-v2
     note right of OPEN: fail-fast / fallback
     note right of HALF_OPEN: deja pasar unas pocas de prueba
 ```
+
+
+---
+
+<!-- deck-preview -->
+## 🎞️ Presentación
+
+<p align="center">
+  <a href="documentacion/CIRCUIT-BREAKER.pdf">
+    <img width="70%" src="documentacion/imagenes/deck-preview.png" alt="Deck (primera slide)">
+  </a>
+</p>
+
+> Deck completo (8 páginas) en [`CIRCUIT-BREAKER.pdf`](documentacion/CIRCUIT-BREAKER.pdf).

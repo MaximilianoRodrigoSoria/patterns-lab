@@ -224,3 +224,17 @@ sequenceDiagram
         Orq-->>Cliente: 200 REVERTED (failedStep=shipping)
     end
 ```
+
+
+---
+
+<!-- deck-preview -->
+## 🎞️ Presentación
+
+<p align="center">
+  <a href="documentacion/SAGA-GEMINIS.pdf">
+    <img width="70%" src="documentacion/imagenes/deck-preview.png" alt="Deck (primera slide)">
+  </a>
+</p>
+
+> Deck completo (8 páginas) en [`SAGA-GEMINIS.pdf`](documentacion/SAGA-GEMINIS.pdf).

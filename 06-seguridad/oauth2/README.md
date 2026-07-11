@@ -234,3 +234,17 @@ flowchart TD
     classDef c fill:#0F2A3F,stroke:#14B8A6,color:#fff;
     class K c;
 ```
+
+
+---
+
+<!-- deck-preview -->
+## 🎞️ Presentación
+
+<p align="center">
+  <a href="documentacion/OAUTH2.pdf">
+    <img width="70%" src="documentacion/imagenes/deck-preview.png" alt="Deck (primera slide)">
+  </a>
+</p>
+
+> Deck completo (8 páginas) en [`OAUTH2.pdf`](documentacion/OAUTH2.pdf).

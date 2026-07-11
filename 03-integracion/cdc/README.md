@@ -168,3 +168,17 @@ flowchart LR
     class DB,LOG db;
     class CAP,S,W,C c;
 ```
+
+
+---
+
+<!-- deck-preview -->
+## 🎞️ Presentación
+
+<p align="center">
+  <a href="documentacion/CDC.pdf">
+    <img width="70%" src="documentacion/imagenes/deck-preview.png" alt="Deck (primera slide)">
+  </a>
+</p>
+
+> Deck completo (8 páginas) en [`CDC.pdf`](documentacion/CDC.pdf).

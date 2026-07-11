@@ -214,3 +214,17 @@ sequenceDiagram
     Note over Filter: finally: MDC.remove(correlationId)
     Filter-->>Cliente: 200 (header X-Correlation-Id: id)
 ```
+
+
+---
+
+<!-- deck-preview -->
+## 🎞️ Presentación
+
+<p align="center">
+  <a href="documentacion/CORRELATION-ID.pdf">
+    <img width="70%" src="documentacion/imagenes/deck-preview.png" alt="Deck (primera slide)">
+  </a>
+</p>
+
+> Deck completo (8 páginas) en [`CORRELATION-ID.pdf`](documentacion/CORRELATION-ID.pdf).

@@ -168,3 +168,17 @@ flowchart LR
     class OK ok;
     class FB fb;
 ```
+
+
+---
+
+<!-- deck-preview -->
+## 🎞️ Presentación
+
+<p align="center">
+  <a href="documentacion/RESILIENCE4J.pdf">
+    <img width="70%" src="documentacion/imagenes/deck-preview.png" alt="Deck (primera slide)">
+  </a>
+</p>
+
+> Deck completo (8 páginas) en [`RESILIENCE4J.pdf`](documentacion/RESILIENCE4J.pdf).

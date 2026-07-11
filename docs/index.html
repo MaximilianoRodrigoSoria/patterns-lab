@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software Architecture Lab · Maximiliano Rodrigo Soria</title>
+<meta name="description" content="53 mini-módulos Spring Boot / Java 21 de patrones de arquitectura, resiliencia, integración, persistencia, observabilidad, seguridad, AOP y paradigmas.">
+<style>
+  :root{--bg:#0F1B22;--card:#16262F;--line:#223A46;--tx:#E7F0EE;--mut:#93A7A2;--teal:#06C69C;--teal2:#02ECB6;--dark:#0A141A;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
+  header{text-align:center;padding:34px 0 8px}
+  header img{width:100%;max-width:1080px;border-radius:14px;border:1px solid var(--line)}
+  h1{font-size:30px;margin:22px 0 6px}
+  .sub{color:var(--mut);max-width:760px;margin:0 auto 14px}
+  .badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 6px}
+  .badge{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--dark);color:var(--teal2);border:1px solid var(--line)}
+  .lead{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0 30px}
+  .btn{font-size:14px;font-weight:600;padding:9px 16px;border-radius:8px;background:var(--teal);color:#04241D}
+  .btn.ghost{background:transparent;color:var(--teal2);border:1px solid var(--teal)}
+  .cat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0}
+  .cat-h{display:flex;align-items:center;gap:14px}
+  .cat-h .num{font-size:13px;font-weight:700;color:#04241D;background:var(--teal2);border-radius:8px;padding:4px 8px}
+  .cat-h h2{font-size:19px;margin:0}
+  .cat-h p{margin:2px 0 0;color:var(--mut);font-size:13px}
+  .cat-h .count{margin-left:auto;font-size:13px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+  .mods{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+  .mods li{display:flex;align-items:center;gap:8px;background:var(--dark);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+  .mods li:hover{border-color:var(--teal)}
+  .mod{font-size:14px;font-weight:500;flex:1}
+  .dk{font-size:11px;font-weight:700;color:var(--teal2);border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+  footer{text-align:center;color:var(--mut);font-size:13px;margin-top:36px}
+  footer a{color:var(--teal2)}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a href="https://www.linkedin.com/in/soriamaximilianorodrigo/"><img src="img/banner.gif" alt="Maximiliano Rodrigo Soria"></a>
+      <h1>Software Architecture Lab</h1>
+      <p class="sub">Colección didáctica de <strong>53 mini-módulos</strong> autocontenidos —uno por patrón, técnica o paradigma— en Spring Boot 3.3.5 / Java 21. Cada módulo levanta con <code>docker compose up</code> y trae README, ADR, diagrama y un deck con casos prácticos.</p>
+      <div class="badges">
+        <span class="badge">53 módulos</span><span class="badge">8 categorías</span><span class="badge">Spring Boot 3</span><span class="badge">Java 21</span><span class="badge">Docker</span>
+      </div>
+      <div class="lead">
+        <a class="btn" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab">Ver en GitHub</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/soriamaximilianorodrigo/">LinkedIn</a>
+      </div>
+    </header>
+    <section class="cat">
+      <div class="cat-h"><span class="num">01</span><div><h2>Arquitectura</h2><p>Patrones de estructura y comunicación de sistemas.</p></div><span class="count">9</span></div>
+      <ul class="mods">
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/01-arquitectura/api-gateway">api-gateway</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/01-arquitectura/api-gateway/documentacion/API-GATEWAY.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/01-arquitectura/backend-for-frontend">backend-for-frontend</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/01-arquitectura/backend-for-frontend/documentacion/BFF.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/01-arquitectura/clean-architecture">clean-architecture</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/01-arquitectura/clean-architecture/documentacion/CLEAN.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/01-arquitectura/cqrs">cqrs</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/01-arquitectura/cqrs/documentacion/CQRS.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/01-arquitectura/event-sourcing">event-sourcing</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/01-arquitectura/event-sourcing/documentacion/EVENT-SOURCING.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/01-arquitectura/hexagonal-architecture">hexagonal-architecture</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/01-arquitectura/hexagonal-architecture/documentacion/HEXAGONAL.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/01-arquitectura/outbox-pattern">outbox-pattern</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/01-arquitectura/outbox-pattern/documentacion/OUTBOX.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/01-arquitectura/saga">saga</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/01-arquitectura/saga/documentacion/SAGA-GEMINIS.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/01-arquitectura/strangler-fig">strangler-fig</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/01-arquitectura/strangler-fig/documentacion/STRANGLER-FIG.pdf" title="Ver deck (PDF)">deck</a></li>
+      </ul>
+    </section>
+    <section class="cat">
+      <div class="cat-h"><span class="num">02</span><div><h2>Resiliencia</h2><p>Tolerancia a fallos y degradación elegante.</p></div><span class="count">8</span></div>
+      <ul class="mods">
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/02-resiliencia/bulkhead">bulkhead</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/02-resiliencia/bulkhead/documentacion/BULKHEAD.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/02-resiliencia/circuit-breaker">circuit-breaker</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/02-resiliencia/circuit-breaker/documentacion/CIRCUIT-BREAKER.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/02-resiliencia/fallback">fallback</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/02-resiliencia/fallback/documentacion/FALLBACK.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/02-resiliencia/idempotencia">idempotencia</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/02-resiliencia/idempotencia/documentacion/IDEMPOTENCIA.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/02-resiliencia/rate-limiter">rate-limiter</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/02-resiliencia/rate-limiter/documentacion/RATE-LIMITER.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/02-resiliencia/resilience4j">resilience4j</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/02-resiliencia/resilience4j/documentacion/RESILIENCE4J.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/02-resiliencia/retry">retry</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/02-resiliencia/retry/documentacion/RETRY.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/02-resiliencia/time-limiter">time-limiter</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/02-resiliencia/time-limiter/documentacion/TIME-LIMITER.pdf" title="Ver deck (PDF)">deck</a></li>
+      </ul>
+    </section>
+    <section class="cat">
+      <div class="cat-h"><span class="num">03</span><div><h2>Integración</h2><p>Comunicación entre servicios y sistemas.</p></div><span class="count">7</span></div>
+      <ul class="mods">
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/03-integracion/cdc">cdc</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/03-integracion/cdc/documentacion/CDC.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/03-integracion/debezium">debezium</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/03-integracion/debezium/documentacion/DEBEZIUM.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/03-integracion/grpc">grpc</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/03-integracion/grpc/documentacion/GRPC.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/03-integracion/kafka">kafka</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/03-integracion/kafka/documentacion/KAFKA.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/03-integracion/rabbitmq">rabbitmq</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/03-integracion/rabbitmq/documentacion/RABBITMQ.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/03-integracion/rest-vs-graphql">rest-vs-graphql</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/03-integracion/rest-vs-graphql/documentacion/REST-VS-GRAPHQL.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/03-integracion/webhooks">webhooks</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/03-integracion/webhooks/documentacion/WEBHOOKS.pdf" title="Ver deck (PDF)">deck</a></li>
+      </ul>
+    </section>
+    <section class="cat">
+      <div class="cat-h"><span class="num">04</span><div><h2>Persistencia</h2><p>Manejo de datos con integridad y control.</p></div><span class="count">5</span></div>
+      <ul class="mods">
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/04-persistencia/auditoria">auditoria</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/04-persistencia/auditoria/documentacion/AUDITORIA.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/04-persistencia/multi-tenancy">multi-tenancy</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/04-persistencia/multi-tenancy/documentacion/MULTI-TENANCY.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/04-persistencia/optimistic-lock">optimistic-lock</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/04-persistencia/optimistic-lock/documentacion/OPTIMISTIC-LOCK.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/04-persistencia/pessimistic-lock">pessimistic-lock</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/04-persistencia/pessimistic-lock/documentacion/PESSIMISTIC-LOCK.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/04-persistencia/soft-delete">soft-delete</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/04-persistencia/soft-delete/documentacion/SOFT-DELETE.pdf" title="Ver deck (PDF)">deck</a></li>
+      </ul>
+    </section>
+    <section class="cat">
+      <div class="cat-h"><span class="num">05</span><div><h2>Observabilidad</h2><p>Logs, métricas y trazas del sistema.</p></div><span class="count">6</span></div>
+      <ul class="mods">
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/05-observabilidad/correlation-id">correlation-id</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/05-observabilidad/correlation-id/documentacion/CORRELATION-ID.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/05-observabilidad/distributed-tracing">distributed-tracing</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/05-observabilidad/distributed-tracing/documentacion/DISTRIBUTED-TRACING.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/05-observabilidad/health-checks">health-checks</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/05-observabilidad/health-checks/documentacion/HEALTH-CHECKS.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/05-observabilidad/metrics">metrics</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/05-observabilidad/metrics/documentacion/METRICS.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/05-observabilidad/opentelemetry">opentelemetry</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/05-observabilidad/opentelemetry/documentacion/OPENTELEMETRY.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/05-observabilidad/structured-logging">structured-logging</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/05-observabilidad/structured-logging/documentacion/STRUCTURED-LOGGING.pdf" title="Ver deck (PDF)">deck</a></li>
+      </ul>
+    </section>
+    <section class="cat">
+      <div class="cat-h"><span class="num">06</span><div><h2>Seguridad</h2><p>Autenticación y autorización.</p></div><span class="count">5</span></div>
+      <ul class="mods">
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/06-seguridad/api-keys">api-keys</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/06-seguridad/api-keys/documentacion/API-KEYS.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/06-seguridad/jwt">jwt</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/06-seguridad/jwt/documentacion/JWT.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/06-seguridad/keycloak">keycloak</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/06-seguridad/keycloak/documentacion/KEYCLOAK.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/06-seguridad/oauth2">oauth2</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/06-seguridad/oauth2/documentacion/OAUTH2.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/06-seguridad/spring-security">spring-security</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/06-seguridad/spring-security/documentacion/SPRING-SECURITY.pdf" title="Ver deck (PDF)">deck</a></li>
+      </ul>
+    </section>
+    <section class="cat">
+      <div class="cat-h"><span class="num">07</span><div><h2>AOP</h2><p>Preocupaciones transversales por aspectos.</p></div><span class="count">5</span></div>
+      <ul class="mods">
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/07-aop/aop-cache">aop-cache</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/07-aop/aop-cache/documentacion/AOP-CACHE.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/07-aop/aop-logging">aop-logging</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/07-aop/aop-logging/documentacion/AOP.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/07-aop/aop-metrics">aop-metrics</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/07-aop/aop-metrics/documentacion/AOP-METRICS.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/07-aop/aop-retry">aop-retry</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/07-aop/aop-retry/documentacion/AOP-RETRY.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/07-aop/aop-security">aop-security</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/07-aop/aop-security/documentacion/AOP-SECURITY.pdf" title="Ver deck (PDF)">deck</a></li>
+      </ul>
+    </section>
+    <section class="cat">
+      <div class="cat-h"><span class="num">08</span><div><h2>Paradigmas</h2><p>Estilos de programación, un mismo caso en cada uno.</p></div><span class="count">8</span></div>
+      <ul class="mods">
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/08-paradigmas/concurrent">concurrent</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/08-paradigmas/concurrent/documentacion/CONCURRENT.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/08-paradigmas/event-driven">event-driven</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/08-paradigmas/event-driven/documentacion/EVENT-DRIVEN.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/08-paradigmas/functional">functional</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/08-paradigmas/functional/documentacion/FUNCTIONAL.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/08-paradigmas/imperative-procedural">imperative-procedural</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/08-paradigmas/imperative-procedural/documentacion/IMPERATIVE-PROCEDURAL.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/08-paradigmas/logic-rules">logic-rules</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/08-paradigmas/logic-rules/documentacion/LOGIC-RULES.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/08-paradigmas/metaprogramming">metaprogramming</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/08-paradigmas/metaprogramming/documentacion/METAPROGRAMMING.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/08-paradigmas/object-oriented">object-oriented</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/08-paradigmas/object-oriented/documentacion/OBJECT-ORIENTED.pdf" title="Ver deck (PDF)">deck</a></li>
+        <li><a class="mod" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/tree/main/08-paradigmas/reactive">reactive</a><a class="dk" href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/blob/main/08-paradigmas/reactive/documentacion/REACTIVE.pdf" title="Ver deck (PDF)">deck</a></li>
+      </ul>
+    </section>
+    <footer>
+      <p><strong>Maximiliano Rodrigo Soria</strong> · Arquitecto de Software · <a href="mailto:maximilianorodrigosoria@gmail.com">maximilianorodrigosoria@gmail.com</a> · <a href="https://www.linkedin.com/in/soriamaximilianorodrigo/">LinkedIn</a></p>
+    </footer>
+  </div>
+</body>
+</html>

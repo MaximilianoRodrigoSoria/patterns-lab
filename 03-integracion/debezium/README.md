@@ -165,3 +165,17 @@ flowchart LR
     class DB,DZ db;
     class T,C1,C2 c;
 ```
+
+
+---
+
+<!-- deck-preview -->
+## 🎞️ Presentación
+
+<p align="center">
+  <a href="documentacion/DEBEZIUM.pdf">
+    <img width="70%" src="documentacion/imagenes/deck-preview.png" alt="Deck (primera slide)">
+  </a>
+</p>
+
+> Deck completo (8 páginas) en [`DEBEZIUM.pdf`](documentacion/DEBEZIUM.pdf).

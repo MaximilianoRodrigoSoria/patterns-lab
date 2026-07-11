@@ -225,3 +225,17 @@ sequenceDiagram
     ES-->>Svc: primeros 2 eventos
     Svc-->>Cliente: 200 estado en la versión 2
 ```
+
+
+---
+
+<!-- deck-preview -->
+## 🎞️ Presentación
+
+<p align="center">
+  <a href="documentacion/EVENT-SOURCING.pdf">
+    <img width="70%" src="documentacion/imagenes/deck-preview.png" alt="Deck (primera slide)">
+  </a>
+</p>
+
+> Deck completo (8 páginas) en [`EVENT-SOURCING.pdf`](documentacion/EVENT-SOURCING.pdf).

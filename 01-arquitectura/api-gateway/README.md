@@ -177,3 +177,17 @@ flowchart LR
     class F,RT,PX gw;
     class U,O svc;
 ```
+
+
+---
+
+<!-- deck-preview -->
+## 🎞️ Presentación
+
+<p align="center">
+  <a href="documentacion/API-GATEWAY.pdf">
+    <img width="70%" src="documentacion/imagenes/deck-preview.png" alt="Deck (primera slide)">
+  </a>
+</p>
+
+> Deck completo (8 páginas) en [`API-GATEWAY.pdf`](documentacion/API-GATEWAY.pdf).

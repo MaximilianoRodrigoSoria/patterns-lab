@@ -222,3 +222,17 @@ sequenceDiagram
     RStore-->>QryApi: List<ProductView>
     QryApi-->>Cliente: 200 vistas listas para pantalla
 ```
+
+
+---
+
+<!-- deck-preview -->
+## 🎞️ Presentación
+
+<p align="center">
+  <a href="documentacion/CQRS.pdf">
+    <img width="70%" src="documentacion/imagenes/deck-preview.png" alt="Deck (primera slide)">
+  </a>
+</p>
+
+> Deck completo (8 páginas) en [`CQRS.pdf`](documentacion/CQRS.pdf).

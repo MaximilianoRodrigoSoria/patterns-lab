@@ -164,3 +164,17 @@ flowchart TD
     classDef c fill:#0F2A3F,stroke:#14B8A6,color:#fff;
     class START,SUB,NETO,TOTAL c;
 ```
+
+
+---
+
+<!-- deck-preview -->
+## 🎞️ Presentación
+
+<p align="center">
+  <a href="documentacion/IMPERATIVE-PROCEDURAL.pdf">
+    <img width="70%" src="documentacion/imagenes/deck-preview.png" alt="Deck (primera slide)">
+  </a>
+</p>
+
+> Deck completo (8 páginas) en [`IMPERATIVE-PROCEDURAL.pdf`](documentacion/IMPERATIVE-PROCEDURAL.pdf).

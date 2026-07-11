@@ -183,3 +183,17 @@ flowchart LR
     class L leg;
     class M mod;
 ```
+
+
+---
+
+<!-- deck-preview -->
+## 🎞️ Presentación
+
+<p align="center">
+  <a href="documentacion/STRANGLER-FIG.pdf">
+    <img width="70%" src="documentacion/imagenes/deck-preview.png" alt="Deck (primera slide)">
+  </a>
+</p>
+
+> Deck completo (8 páginas) en [`STRANGLER-FIG.pdf`](documentacion/STRANGLER-FIG.pdf).

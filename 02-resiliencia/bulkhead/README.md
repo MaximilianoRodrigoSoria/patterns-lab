@@ -161,3 +161,17 @@ flowchart LR
     class OK ok;
     class FULL no;
 ```
+
+
+---
+
+<!-- deck-preview -->
+## 🎞️ Presentación
+
+<p align="center">
+  <a href="documentacion/BULKHEAD.pdf">
+    <img width="70%" src="documentacion/imagenes/deck-preview.png" alt="Deck (primera slide)">
+  </a>
+</p>
+
+> Deck completo (8 páginas) en [`BULKHEAD.pdf`](documentacion/BULKHEAD.pdf).

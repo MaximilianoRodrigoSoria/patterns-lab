@@ -207,3 +207,17 @@ flowchart LR
     class IB,INT,OB,PG uc;
     class C,P,GW,SP ad;
 ```
+
+
+---
+
+<!-- deck-preview -->
+## 🎞️ Presentación
+
+<p align="center">
+  <a href="documentacion/CLEAN.pdf">
+    <img width="70%" src="documentacion/imagenes/deck-preview.png" alt="Deck (primera slide)">
+  </a>
+</p>
+
+> Deck completo (8 páginas) en [`CLEAN.pdf`](documentacion/CLEAN.pdf).

@@ -170,3 +170,17 @@ sequenceDiagram
     end
     Note over E: si no hay 2xx, reintenta (backoff) → receptor idempotente
 ```
+
+
+---
+
+<!-- deck-preview -->
+## 🎞️ Presentación
+
+<p align="center">
+  <a href="documentacion/WEBHOOKS.pdf">
+    <img width="70%" src="documentacion/imagenes/deck-preview.png" alt="Deck (primera slide)">
+  </a>
+</p>
+
+> Deck completo (8 páginas) en [`WEBHOOKS.pdf`](documentacion/WEBHOOKS.pdf).

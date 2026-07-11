@@ -184,3 +184,17 @@ flowchart TB
     classDef c fill:#0F2A3F,stroke:#14B8A6,color:#fff;
     class DB,UPD c;
 ```
+
+
+---
+
+<!-- deck-preview -->
+## 🎞️ Presentación
+
+<p align="center">
+  <a href="documentacion/SOFT-DELETE.pdf">
+    <img width="70%" src="documentacion/imagenes/deck-preview.png" alt="Deck (primera slide)">
+  </a>
+</p>
+
+> Deck completo (8 páginas) en [`SOFT-DELETE.pdf`](documentacion/SOFT-DELETE.pdf).

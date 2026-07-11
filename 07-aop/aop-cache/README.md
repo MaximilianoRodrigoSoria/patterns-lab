@@ -175,3 +175,17 @@ flowchart TD
     classDef c fill:#0F2A3F,stroke:#14B8A6,color:#fff;
     class A,B,C,D,E,F,G,H,I,J c;
 ```
+
+
+---
+
+<!-- deck-preview -->
+## 🎞️ Presentación
+
+<p align="center">
+  <a href="documentacion/AOP-CACHE.pdf">
+    <img width="70%" src="documentacion/imagenes/deck-preview.png" alt="Deck (primera slide)">
+  </a>
+</p>
+
+> Deck completo (8 páginas) en [`AOP-CACHE.pdf`](documentacion/AOP-CACHE.pdf).

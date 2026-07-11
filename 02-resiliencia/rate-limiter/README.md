@@ -157,3 +157,17 @@ flowchart LR
     class R1,R2,R3,R6 ok;
     class R4,R5 no;
 ```
+
+
+---
+
+<!-- deck-preview -->
+## 🎞️ Presentación
+
+<p align="center">
+  <a href="documentacion/RATE-LIMITER.pdf">
+    <img width="70%" src="documentacion/imagenes/deck-preview.png" alt="Deck (primera slide)">
+  </a>
+</p>
+
+> Deck completo (8 páginas) en [`RATE-LIMITER.pdf`](documentacion/RATE-LIMITER.pdf).

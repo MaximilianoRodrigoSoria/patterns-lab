@@ -174,3 +174,17 @@ flowchart TD
     classDef c fill:#0F2A3F,stroke:#14B8A6,color:#fff;
     class FACTS,ENGINE,OUT c;
 ```
+
+
+---
+
+<!-- deck-preview -->
+## 🎞️ Presentación
+
+<p align="center">
+  <a href="documentacion/LOGIC-RULES.pdf">
+    <img width="70%" src="documentacion/imagenes/deck-preview.png" alt="Deck (primera slide)">
+  </a>
+</p>
+
+> Deck completo (8 páginas) en [`LOGIC-RULES.pdf`](documentacion/LOGIC-RULES.pdf).

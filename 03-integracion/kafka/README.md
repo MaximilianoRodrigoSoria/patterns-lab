@@ -168,3 +168,17 @@ flowchart LR
     class O0,O1,O2 t;
     class C1,C2 c;
 ```
+
+
+---
+
+<!-- deck-preview -->
+## 🎞️ Presentación
+
+<p align="center">
+  <a href="documentacion/KAFKA.pdf">
+    <img width="70%" src="documentacion/imagenes/deck-preview.png" alt="Deck (primera slide)">
+  </a>
+</p>
+
+> Deck completo (8 páginas) en [`KAFKA.pdf`](documentacion/KAFKA.pdf).

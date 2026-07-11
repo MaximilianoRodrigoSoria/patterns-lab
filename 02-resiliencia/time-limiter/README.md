@@ -157,3 +157,17 @@ flowchart TD
     class OK ok;
     class FB fb;
 ```
+
+
+---
+
+<!-- deck-preview -->
+## 🎞️ Presentación
+
+<p align="center">
+  <a href="documentacion/TIME-LIMITER.pdf">
+    <img width="70%" src="documentacion/imagenes/deck-preview.png" alt="Deck (primera slide)">
+  </a>
+</p>
+
+> Deck completo (8 páginas) en [`TIME-LIMITER.pdf`](documentacion/TIME-LIMITER.pdf).

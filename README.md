@@ -13,6 +13,14 @@
   <img src="https://img.shields.io/badge/Docker-Compose-06C69C?style=flat-square&logo=docker&logoColor=white&labelColor=1A1C1F" alt="Docker">
 </p>
 
+<p align="center">
+  <a href="https://github.com/MaximilianoRodrigoSoria/patterns-lab/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/MaximilianoRodrigoSoria/patterns-lab/ci.yml?style=flat-square&logo=githubactions&logoColor=white&label=CI&labelColor=1A1C1F&color=06C69C" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/MaximilianoRodrigoSoria/patterns-lab?style=flat-square&labelColor=1A1C1F&color=06C69C" alt="License"></a>
+  <img src="https://img.shields.io/github/last-commit/MaximilianoRodrigoSoria/patterns-lab?style=flat-square&labelColor=1A1C1F&color=06C69C" alt="Last commit">
+  <img src="https://img.shields.io/github/repo-size/MaximilianoRodrigoSoria/patterns-lab?style=flat-square&labelColor=1A1C1F&color=06C69C" alt="Repo size">
+  <a href="https://maximilianorodrigosoria.github.io/patterns-lab/"><img src="https://img.shields.io/badge/GitHub_Pages-online-02ECB6?style=flat-square&logo=githubpages&logoColor=white&labelColor=1A1C1F" alt="GitHub Pages"></a>
+</p>
+
 # Software Architecture Lab
 
 Colección didáctica de **53 mini-módulos autocontenidos** —uno por patrón, técnica o paradigma— para enseñar arquitectura y desarrollo backend moderno. Cada módulo es un backend **Spring Boot 3.3.5 / Java 21** que levanta con `docker compose up`, y trae README con 10 preguntas fijas, ADR, diagrama Mermaid, colección Postman y un deck de presentación con casos prácticos.
@@ -31,33 +39,4 @@ Colección didáctica de **53 mini-módulos autocontenidos** —uno por patrón,
 | 04 | [Persistencia](04-persistencia/) | optimistic-lock, pessimistic-lock, soft-delete, auditoria, multi-tenancy |
 | 05 | [Observabilidad](05-observabilidad/) | correlation-id, opentelemetry, distributed-tracing, structured-logging, metrics, health-checks |
 | 06 | [Seguridad](06-seguridad/) | oauth2, jwt, keycloak, spring-security, api-keys |
-| 07 | [AOP](07-aop/) | aop-logging, aop-security, aop-cache, aop-metrics, aop-retry |
-| 08 | [Paradigmas](08-paradigmas/) | imperative-procedural, object-oriented, functional, logic-rules, reactive, event-driven, concurrent, metaprogramming |
-
-## Estructura de cada módulo
-
-```
-<modulo>/
-├── backend/                 # Spring Boot 3.3.5 · Java 21 · Gradle
-│   ├── src/main/java/...     # código del patrón
-│   ├── src/test/java/...     # test
-│   ├── build.gradle · Dockerfile · application.yml
-├── docker-compose.yml       # docker compose up  →  http://localhost:8080
-├── README.md                # 10 preguntas + diagrama Mermaid embebido
-├── documentacion/           # ADR.md · Diagrama.mmd · deck .pptx/.pdf
-└── extras/                  # postman_collection.json
-```
-
-## Cómo ejecutar un módulo
-
-```bash
-cd 02-resiliencia/circuit-breaker
-docker compose up --build
-```
-
-Cada README documenta los endpoints y los `curl` de ejemplo.
-
-## Contenido complementario
-
-- `task.md` — temario y checklist de los 53 módulos.
-- `_skills/` —
+| 07 | [AOP](07-aop/) | aop-logging, aop-security, ao

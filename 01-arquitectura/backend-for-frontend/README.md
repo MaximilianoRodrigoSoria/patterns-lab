@@ -185,3 +185,17 @@ sequenceDiagram
     Note over BFF: agrega + adapta a la pantalla
     BFF-->>App: { greeting, ordersCount, lastOrder, topPicks }
 ```
+
+
+---
+
+<!-- deck-preview -->
+## 🎞️ Presentación
+
+<p align="center">
+  <a href="documentacion/BFF.pdf">
+    <img width="70%" src="documentacion/imagenes/deck-preview.png" alt="Deck (primera slide)">
+  </a>
+</p>
+
+> Deck completo (8 páginas) en [`BFF.pdf`](documentacion/BFF.pdf).
